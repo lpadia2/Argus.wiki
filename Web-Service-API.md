@@ -1,4 +1,4 @@
-About the API* [Event Resource]
+About the API
 =====
 Developers can use the Argus web service API to programmatically work with data collection, visualization, and monitoring. 
 Put together, an example of the full URL to the resource is:
