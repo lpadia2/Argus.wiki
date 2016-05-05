@@ -59,3 +59,32 @@ GET
         "message": "Updated Dashboard",
         "entityId":"298121"  
     }]
+
+
+##Authentication Resources
+Authenticates a user session. 
+
+
+**Resource URL**   
+`auth/login`     
+`auth/logout`
+
+**Formats**  
+JSON
+
+
+**Available Version**  
+2.0
+
+
+**HTTP Methods**  
+POST
+
+**POST Request Parameters**   
+
+|Name   |Type   |Description   |
+|---|---|---|
+|body   |body   |The body had two attributes- username, password.   |  
+
+**Example Request**    
+`{"username":"abc","password":"xyz"}`
