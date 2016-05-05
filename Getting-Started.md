@@ -26,7 +26,7 @@ Once you all these components up and running, it’s time now to download Argus,
   * ArgusCore - This is the core directory which contains all the business services.
   * ArgusClient - We will talk about this in detail at a later point. 
   * ArgusWebServices - This contains RESTFul services that wrap the core services and expose them to users as web service endpoints. 
-  * ArgusWeb - This is Argus stock UI. Argus embraces a complete service oriented architecture. To that end, our UI contains no dynamic content, just static js, css and html5 that eventually call into the web service endpoints.
+  * ArgusWeb - This is Argus stock UI. Argus embraces a complete service-oriented architecture. To that end, our UI contains no dynamic content, just static js, css and html5 that eventually call into the web service endpoints.
   * argus-build.properties - These are the properties that are used for two specific purposes, which are configuring the build of Argus and specifying the runtime configuration for integration tests.  The only required properties are those that start with ‘build.*”.  Optionally you can set any other Argus runtime configuration in order to wire up Argus to systems required to run the integration tests.  Below is an example configuration file.
 
 ```java
