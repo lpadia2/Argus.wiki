@@ -8,7 +8,7 @@ Put together, an example of the full URL to the resource is:
 
 | Resource  | Description  | Supported HTTPS Method  | Resource URL  |
 |---|---|---|---|
-|[Audit](audit resources)   |Provides methods to examine audit history information for data objects.    |GET   |/audit/   |
+|[Audit](https://github.com/lpadia/Argus/wiki/Web%20Service%20API#audit-resources)   |Provides methods to examine audit history information for data objects.    |GET   |/audit/   |
 |[Authentication](#Authentication)   |Provides methods to authenticate users.   |POST, GET   |/auth/   |
 |[Alerts](#Alerts)   |Provide methods to manipulate alerts.   |PUT, POST, GET, DELETE   |/alerts/   |
 |[Annotation](#Annotations)   |Provides methods to query annotations.   |GET   |/annotations   |
