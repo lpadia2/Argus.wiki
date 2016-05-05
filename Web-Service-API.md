@@ -1,10 +1,13 @@
 About the API* [Event Resource]
 =====
 Developers can use the Argus web service API to programmatically work with data collection, visualization, and monitoring. 
+Put together, an example of the full URL to the resource is:
+> https: audit/help
+
+
 
 | Resource  | Description  | Supported HTTPS Method  | Resource URL  |
 |---|---|---|---|
-|[Help](#Help)   |Provides methods to manipulate dashboards.   |PUT, POST, GET, DELETE   |/help   |
 |[Audit](#Audit)   |Provides methods to examine audit history information for data objects.    |GET   |/audit/help   |
 |[Authentication](#Authentication)   |Provides methods to authenticate users.   |POST, GET   |/auth/help   |
 |[Alerts](#Alerts)   |Provide methods to manipulate alerts.   |PUT, POST, GET, DELETE   |/alerts/help   |
