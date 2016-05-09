@@ -1,5 +1,5 @@
 
-**Resource URL**   
+##Resource URL   
 [auth/login](###/authlogin)    
 [auth/logout](###/auth/logout)   
 
