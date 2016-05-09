@@ -19,6 +19,7 @@
 * [Web Service API](Web Service API)
   * [Audit Resource](Audit Resource)
   * [Authentication Resource](Authentication Resource)
+  * [Alerts Resource](Alerts Resource)
 * [Administration](Administration)
 * [Contributing](Contributing)
 * [FAQ](FAQ)
