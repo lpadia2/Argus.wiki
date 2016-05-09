@@ -3,7 +3,7 @@
 
 **Resource URL**   
 [auth/login](###/authlogin)    
-[auth/logout](#/auth/logout)   
+[auth/logout](###/auth/logout)   
 
 
 
