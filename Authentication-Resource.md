@@ -32,6 +32,7 @@ POST
 **Example Request**    
 `{"username":"abc","password":"xyz"}`
 
+***
 ###/auth/logout
 
 **Description**   
