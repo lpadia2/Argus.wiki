@@ -26,7 +26,7 @@ POST
 
 |Name   |Type   |Description   |
 |---|---|---|
-|body   |body   |The body had two attributes- username, password.   |  
+|body   |credentials   |The username and password.   |  
 
 **Example Request**    
 `{"username":"abc","password":"xyz"}`
