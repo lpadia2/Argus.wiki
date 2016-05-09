@@ -8,11 +8,11 @@ Put together, an example of the full URL to the resource is:
 
 | Resource  | Description  | Supported HTTPS Method  | Resource URL  |
 |---|---|---|---|
-|[Audit](#audit-resources)   |Provides methods to examine audit history information for data objects.    |GET   |/audit/   |
-|[Authentication](#authentication resources)   |Provides methods to authenticate users.   |POST, GET   |/auth   |
-|[Alerts](#Alerts)   |Provide methods to manipulate alerts.   |PUT, POST, GET, DELETE   |/alerts   |
-|[Annotation](#Annotation Resources)   |Provides methods to query annotations.   |GET   |/annotations   |
-|[Collection](#Collection)   |Provides methods to collect annotation events and metric data.   |PUT, POST, GET, DELETE   |/collection   |
+|[Audit](audit resource)   |Provides methods to examine audit history information for data objects.    |GET   |/audit/   |
+|[Authentication](authentication resource)   |Provides methods to authenticate users.   |POST, GET   |/auth   |
+|[Alerts](Alerts Resource)   |Provide methods to manipulate alerts.   |PUT, POST, GET, DELETE   |/alerts   |
+|[Annotation](Annotation Resource)   |Provides methods to query annotations.   |GET   |/annotations   |
+|[Collection](Collection Resource)   |Provides methods to collect annotation events and metric data.   |PUT, POST, GET, DELETE   |/collection   |
 |[Dashboards](#Dahsboards)   |Provides methods to manipulate dashboards.   |PUT, POST, GET, DELETE   |/dashboards   |
 |[Discover](#Discover)   |Provides methods to discovery resources.   |GET   |/discover   |
 |[History](#History)      |Provides methods to examine object history details.   |GET   |/history   |
