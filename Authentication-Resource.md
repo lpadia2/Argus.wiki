@@ -1,4 +1,4 @@
-Provide methods to authenticate users.    
+Provides methods to authenticate users.    
 
 ##Resource URL   
 [auth/login](###/authlogin)    
