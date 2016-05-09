@@ -17,7 +17,7 @@
   * [User](User)
 * [Transforms](Transforms)
 * [Web Service API](Web Service API)
-  *[Audit Resource](Audit Resource)
+  * [Audit Resource](Audit Resource)
 * [Administration](Administration)
 * [Contributing](Contributing)
 * [FAQ](FAQ)
