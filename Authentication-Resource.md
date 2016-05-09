@@ -1,3 +1,4 @@
+***
 Provides methods to authenticate users.    
 
 ##Resource URL   
