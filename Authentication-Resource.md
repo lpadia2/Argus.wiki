@@ -1,5 +1,3 @@
-##Authentication Resources
-
 
 **Resource URL**   
 [auth/login](###/authlogin)    
