@@ -3,6 +3,7 @@ Provides methods to retrieve the audit trail history for an Argus object. Audit 
 
 
 **Resource URL**   
+`/audit/{id}`
 `/audit/entity/{entityid}`
 
 **Formats**  
