@@ -25,13 +25,13 @@ All data is received as a JSON object. The Web API [Data Model](Data Model) prov
 |[Alerts](Alerts Resource)   |Provide methods to manipulate alerts.   |PUT, POST, GET, DELETE   |/alerts   |
 |[Annotation](Annotation Resource)   |Provides methods to query annotations.   |GET   |/annotations   |
 |[Collection](Collection Resource)   |Provides methods to collect annotation events and metric data.   |PUT, POST, GET, DELETE   |/collection   |
-|[Dashboards](#Dashboards)   |Provides methods to manipulate dashboards.   |PUT, POST, GET, DELETE   |/dashboards   |
-|[Discover](#Discover)   |Provides methods to discovery resources.   |GET   |/discover   |
-|[History](#History)      |Provides methods to examine object history details.   |GET   |/history   |
-|[Management](#Management)   |Provides methods to manage the services.   |PUT, GET   |/management   |
-|[Metrics](#Metrics)   |Provides methods to query and transform metrics.   |GET   |/metrics   |
-|[Namespaces](#Namespace)   |Provides methods to manipulate namespaces.   |PUT, POST, GET   |/namespaces   |
-|[Users](#Users)   |Provides methods to manipulate users.   |PUT, POST, GET   |/users   |
+|[Dashboards](Dashboard Resource)   |Provides methods to manipulate dashboards.   |PUT, POST, GET, DELETE   |/dashboards   |
+|[Discover](Discover Resource)   |Provides methods to discovery resources.   |GET   |/discover   |
+|[History](History Resource)      |Provides methods to examine object history details.   |GET   |/history   |
+|[Management](Management Resource)   |Provides methods to manage the services.   |PUT, GET   |/management   |
+|[Metrics](Metrics Resource)   |Provides methods to query and transform metrics.   |GET   |/metrics   |
+|[Namespaces](Namespace Resource)   |Provides methods to manipulate namespaces.   |PUT, POST, GET   |/namespaces   |
+|[Users](Users Resource)   |Provides methods to manipulate users.   |PUT, POST, GET   |/users   |
 
 
 
