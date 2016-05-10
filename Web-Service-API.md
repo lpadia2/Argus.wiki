@@ -12,7 +12,7 @@ Based on simple REST principles, our Web Service API endpoints return metadata i
 |DELETE   |Used for deleting resources.   |      
 
 ###Responses   
-All data is received as a JSON object. The Web API Object Model provides a description of all retrievable objects. 
+All data is received as a JSON object. The Web API [Data Model](Data Model) provides a description of all retrievable objects. 
 
 
 
