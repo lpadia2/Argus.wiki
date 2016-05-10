@@ -2,7 +2,14 @@
 Our Web Service API provides users with fast and reliable access to Argus data. Developers can use the Argus Web Service API to retrieve and manage Argus content. 
 
 ###Requests    
-Based on simple REST principles, our Web Service API endpoints return metadata in JSON format.      
+Based on simple REST principles, our Web Service API endpoints return metadata in JSON format.       
+
+|Verb   |Description   |
+|---|---|
+|GET   |Used for retrieving resources.   |
+|POST   |Used for creating resources.   |  
+|PUT   |Used for changing and replacing resources.   |
+|DELETE   |Used for deleting resources.   |  
 
 
 
