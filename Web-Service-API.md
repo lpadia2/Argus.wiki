@@ -18,7 +18,7 @@ All data is received as a JSON object. The Web API [Data Model](Data Model) prov
 
 ##Web Service API Reference    
 
-| Resource  | Description  | Supported HTTPS Method  | Resource URL  |
+| Resource  | Description  | Supported HTTPS Method  | Endpoint  |
 |---|---|---|---|
 |[Audit](audit resource)   |Provides methods to examine audit history information for data objects.    |GET   |/audit/   |
 |[Authentication](authentication resource)   |Provides methods to authenticate users.   |POST, GET   |/auth   |
