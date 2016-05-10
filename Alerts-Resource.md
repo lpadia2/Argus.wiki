@@ -187,3 +187,68 @@ POST
 |Name   |Type   |Description   |
 |---|---|---|
 |body   |notification   |   | 
+
+
+##Delete Notifications for Alerts    
+Delete all notifications for a specific alert Id. Associated triggers are not deleted from the alert. 
+
+**Resource URL**   
+`/alerts/{alertId}/notifications`
+
+**Available Version**  
+2.0     
+
+**HTTP Methods**  
+DELETE    
+
+**Path Parameter**   
+
+|Name   |Type   |Description   |
+|---|---|---|
+|alertId   |biginteger   |   | 
+
+
+##Get Specific Notifications    
+Get notifications by unique ID. 
+
+**Resource URL**   
+`/alerts/{alertId}/notifications/{notificationId}`
+
+**Available Version**  
+2.0     
+
+**HTTP Methods**  
+DELETE    
+
+**Path Parameter**   
+
+|Name   |Type   |Description   |
+|---|---|---|
+|alertId   |biginteger   |   | 
+|notificationId   |biginteger   |   | 
+
+
+##Update Specific Notifications     
+Update a notification having a given notification ID if associated with the given alert ID.  
+
+**Resource URL**     
+`/alerts/{alertId}/notifications/{notificationId}`       
+
+**Available Version**      
+2.0     
+
+**HTTP Method**   
+PUT    
+
+** Path Parameter**    
+
+|Name   |Type   |Description   |
+|---|---|---|
+|alertId   |biginteger   |   | 
+|notificationId   |biginteger   |   |
+
+**Response Body**    
+
+|Name   |Type   |Description   |
+|---|---|---|
+|body   |notification   |   | 
