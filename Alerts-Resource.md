@@ -1,5 +1,5 @@
 ***
-##Web API Alert Endpoints
+#Web API Alert Endpoints
 Provides methods to retrieve the audit trail history for an Argus object. Audit trails provide a history of changes and other events for an object.     
 
 |Endpoint   |Method   |Description   |
@@ -29,34 +29,119 @@ Provides methods to retrieve the audit trail history for an Argus object. Audit 
 
 
 
+##Return an Alert    
+Get Argus alert information on all alerts.     
+
 **Resource URL**   
-`/audit/entity/{entityid}`
-
-**Formats**  
-JSON
-
+`/alerts`
 
 **Available Version**  
-2.0
-
+2.0     
 
 **HTTP Methods**  
 GET
 
-**Get Response Parameters**   
+**Query Parameters**   
 
 |Name   |Type   |Description   |
 |---|---|---|
-|entityid   |path   |The entity for which to retrieve the audit trail.   |
-|limit   |query   |The maximum number of records to return.   |   
+|alertname   |string   |The name of the alert.   |
+|ownername   |string   |The name of the owner of the alert   |   
 
 **Example Response Body**    
 
 
 
     [{
-        "id": 47288762,
-        "createdDate": 1447017621561,
-        "message": "Updated Dashboard",
-        "entityId":"298121"  
+        "id": 100868,
+        "createdById": 1,
+        "createdDate": 1422483200579,
+        "modifiedById": 1,
+        "modifiedDate": 1444405128804,
+        "name": "P95TRUST Alert",
+        "expression": "-24h:myhost.dc0:p95trust:max",
+        "cronEntry": "*/15 * * * *",
+        "enabled": true,
+          
     }]
+
+
+##Create an Alert   
+Create Argus alerts.    
+
+**Resource URL**   
+`/alerts`
+
+**Available Version**  
+2.0     
+
+**HTTP Methods**  
+POST
+
+**Request Parameters**   
+
+|Name   |Type   |Description   |
+|---|---|---|
+|body   |alert   |   |    
+
+##Get Specific Alerts    
+Get Argus alerts by specific ID.    
+
+**Resource URL**   
+`/alerts/{alertId}`
+
+**Available Version**  
+2.0     
+
+**HTTP Methods**  
+GET    
+
+**Path Parameter**   
+
+|Name   |Type   |Description   |
+|---|---|---|
+|alertId   |biginteger   |The unique ID of the alert object.   | 
+
+
+##Update Specific Alerts    
+Update Argus alerts by specific ID.    
+
+**Resource URL**   
+`/alerts/{alertId}`
+
+**Available Version**  
+2.0     
+
+**HTTP Methods**  
+PUT    
+
+**Path Parameter**   
+
+|Name   |Type   |Description   |
+|---|---|---|
+|alertId   |biginteger   |The unique ID of the alert object.   | 
+
+**Response Body**   
+|Name   |Type   |Description   |
+|---|---|---|
+|body   |alert   |   | 
+   
+
+##Delete Alerts    
+Delete Argus alerts by specific ID. Associated triggers are not deleted from the alert.    
+
+**Resource URL**   
+`/alerts/{alertId}`
+
+**Available Version**  
+2.0     
+
+**HTTP Methods**  
+DELETE    
+
+**Path Parameter**   
+
+|Name   |Type   |Description   |
+|---|---|---|
+|alertId   |biginteger   |   | 
+
