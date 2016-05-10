@@ -22,6 +22,7 @@
   * [Alerts Resource](Alerts Resource)
   * [Annotation Resource](Annotation Resource)
   * [Collection Resource](Collection Resource)
+  * [Dashboard Resource](Dashboard Resource)
 * [Administration](Administration)
 * [Contributing](Contributing)
 * [FAQ](FAQ)
