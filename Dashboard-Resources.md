@@ -1,0 +1,1 @@
+[/audit/entity/{entityid}](###/audit/entity/{entityid})
