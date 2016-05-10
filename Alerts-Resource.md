@@ -9,8 +9,8 @@ Provides methods to retrieve the audit trail history for an Argus object. Audit 
 |[/alerts/{alertId}](#get-specific-alerts)   |GET  |Returns an alerts by its ID.   |   
 |[/alerts/{alertId}](#update-specific-alerts)  |PUT  |Updates an alert having the given ID.   |   
 |[/alerts/{alertId}](#delete-alerts)   |DELETE  |Deletes the alert having the given ID along with all its triggers and notifications.   |   
-|/alerts/{alertId}/notifications   |GET   |Returns all notifications for the given alert ID.   |
-|/alerts/{alertId}/notifications   |POST  |Creates new notifications for the given alert ID.   |   
+|[/alerts/{alertId}/notifications](#get-notifications-for-specific-alerts)   |GET   |Returns all notifications for the given alert ID.   |
+|[/alerts/{alertId}/notifications](#   |POST  |Creates new notifications for the given alert ID.   |   
 |/alerts/{alertId}/notifications   |DELETE  |Deletes all notifications for the given alert ID.    |   
 |/alerts/{alertId}/notifications/{notificationId}   |GET   |Returns a notifications by its ID.   |
 |/alerts/{alertId}/notifications/{notificationId}   |PUT  |Updates a notification having the given notification ID if associated with the given alert ID.   |   
@@ -145,3 +145,45 @@ DELETE
 |---|---|---|
 |alertId   |biginteger   |   | 
 
+##Get Notifications for Specific Alerts    
+Get Argus notifications for alerts by specific ID. Associated triggers are not deleted from the alert.    
+
+**Resource URL**   
+`/alerts/{alertId}/notifications`
+
+**Available Version**  
+2.0     
+
+**HTTP Methods**  
+GET    
+
+**Path Parameter**   
+
+|Name   |Type   |Description   |
+|---|---|---|
+|alertId   |biginteger   |   | 
+
+
+##Create Notifications for Specific Alerts    
+Create notifications for an alert by the unique ID.     
+
+**Resource URL**   
+`/alerts/{alertId}/notifications`
+
+**Available Version**  
+2.0     
+
+**HTTP Methods**  
+POST    
+
+**Path Parameter**   
+
+|Name   |Type   |Description   |
+|---|---|---|
+|alertId   |biginteger   |   | 
+
+**Response Body**
+
+|Name   |Type   |Description   |
+|---|---|---|
+|body   |notification   |   | 
