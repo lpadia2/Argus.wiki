@@ -11,9 +11,9 @@ Provides methods to retrieve the audit trail history for an Argus object. Audit 
 |[/alerts/{alertId}](#delete-alerts)   |DELETE  |Deletes the alert having the given ID along with all its triggers and notifications.   |   
 |[/alerts/{alertId}/notifications](#get-notifications-for-specific-alerts)   |GET   |Returns all notifications for the given alert ID.   |
 |[/alerts/{alertId}/notifications](#create-notifications-for-specific-alerts)   |POST  |Creates new notifications for the given alert ID.   |   
-|/alerts/{alertId}/notifications   |DELETE  |Deletes all notifications for the given alert ID.    |   
-|/alerts/{alertId}/notifications/{notificationId}   |GET   |Returns a notifications by its ID.   |
-|/alerts/{alertId}/notifications/{notificationId}   |PUT  |Updates a notification having the given notification ID if associated with the given alert ID.   |   
+|[/alerts/{alertId}/notifications](#delete-notifications-for-alerts)   |DELETE  |Deletes all notifications for the given alert ID.    |   
+|[/alerts/{alertId}/notifications/{notificationId}](#get-specific-notifications)   |GET   |Returns a notifications by its ID.   |
+|[/alerts/{alertId}/notifications/{notificationId}](#update-specific-notifications)   |PUT  |Updates a notification having the given notification ID if associated with the given alert ID.   |   
 |/alerts/{alertId}/notifications/{notificationId}   |DELETE   |Deletes a notification having the given ID if it's associated with the given alert ID.   |
 |/alerts/{alertId}/notifications/{notificationId}/triggers   |GET   |Returns all the triggers for the given notification ID.   |
 |/alerts/{alertId}/notifications/{notificationId}/triggers   |DELETE   |Disassociates all triggers from the notification having the given notification ID.   |
@@ -218,7 +218,7 @@ Get notifications by unique ID.
 2.0     
 
 **HTTP Methods**  
-DELETE    
+GET    
 
 **Path Parameter**   
 
@@ -240,7 +240,7 @@ Update a notification having a given notification ID if associated with the give
 **HTTP Method**   
 PUT    
 
-** Path Parameter**    
+**Path Parameter**    
 
 |Name   |Type   |Description   |
 |---|---|---|
@@ -251,4 +251,5 @@ PUT
 
 |Name   |Type   |Description   |
 |---|---|---|
-|body   |notification   |   | 
+|body   |notification   |   |     
+
