@@ -10,7 +10,7 @@ Provides methods to retrieve the audit trail history for an Argus object. Audit 
 |[/alerts/{alertId}](#update-specific-alerts)  |PUT  |Updates an alert having the given ID.   |   
 |[/alerts/{alertId}](#delete-alerts)   |DELETE  |Deletes the alert having the given ID along with all its triggers and notifications.   |   
 |[/alerts/{alertId}/notifications](#get-notifications-for-specific-alerts)   |GET   |Returns all notifications for the given alert ID.   |
-|[/alerts/{alertId}/notifications](#   |POST  |Creates new notifications for the given alert ID.   |   
+|[/alerts/{alertId}/notifications](#create-notifications-for-specific-alerts)   |POST  |Creates new notifications for the given alert ID.   |   
 |/alerts/{alertId}/notifications   |DELETE  |Deletes all notifications for the given alert ID.    |   
 |/alerts/{alertId}/notifications/{notificationId}   |GET   |Returns a notifications by its ID.   |
 |/alerts/{alertId}/notifications/{notificationId}   |PUT  |Updates a notification having the given notification ID if associated with the given alert ID.   |   
