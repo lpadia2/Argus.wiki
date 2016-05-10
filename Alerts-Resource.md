@@ -1,6 +1,32 @@
 ***
-##Alerts Resources
-Provides methods to retrieve the audit trail history for an Argus object. Audit trails provide a history of changes and other events for an object. 
+##Web API Alert Endpoints
+Provides methods to retrieve the audit trail history for an Argus object. Audit trails provide a history of changes and other events for an object.     
+
+|Endpoint   |Method   |Description   |
+|---|---|---|
+|/alerts   |GET   |Returns an alert.   |
+|/alerts   |POST  |Creates an alert.   |   
+|/alerts/{alertId}   |GET  |Returns an alerts by its ID.   |   
+|/alerts/{alertId}  |PUT  |Updates an alert having the given ID.   |   
+|/alerts/{alertId}   |DELETE  |Deletes the alert having the given ID along with all its triggers and notifications.   |   
+|/alerts/{alertId}/notifications   |GET   |Returns all notifications for the given alert ID.   |
+|/alerts/{alertId}/notifications   |POST  |Creates new notifications for the given alert ID.   |   
+|/alerts/{alertId}/notifications   |DELETE  |Deletes all notifications for the given alert ID. Associated triggers are not deleted from the alert.   |   
+|/alerts/{alertId}/notifications/{notificationId}   |GET   |Returns a notifications by its ID.   |
+|/alerts/{alertId}/notifications/{notificationId}   |PUT  |Updates a notification having the given notification ID if associated with the given alert ID.   |   
+|/alerts/{alertId}/notifications/{notificationId}   |DELETE   |Deletes a notification having the given ID if it's associated with the given alert ID.  Associated triggers are not deleted from the alert.   |
+|/alerts/{alertId}/notifications/{notificationId}/triggers   |GET   |Returns all the triggers for the given notification ID.   |
+|/alerts/{alertId}/notifications/{notificationId}/triggers   |DELETE   |Disassociates all triggers from the notification having the given notification ID.  The triggers are not deleted from the alert.   |
+|/alerts/{alertId}/notifications/{notificationID}/triggers/{triggerId}   |GET   |Returns a trigger by its ID only if it's associated with the given notification ID.   |    
+|/alerts/{alertId}/notifications/{notificationId}/triggers/{triggerId}   |POST  |Associates the trigger having the given ID to the given notification ID. Both the trigger and the notification must be owned by the alert.   |   
+|/alerts/{alertId}/notifications/{notificationId}/triggers/{triggerId}   |DELETE  |Disassociates a trigger having the given ID from the given notification ID.  The trigger is not deleted from the alert.   |   
+|/alerts/{alertId}/triggers   |GET  |Returns all triggers for the given alert ID.   |   
+|/alerts/{alertId}/triggers   |POST  |Creates new triggers fir the given alert ID.   |   
+|/alerts/{alertId}/triggers   |DELETE  |Deletes all triggers for the given alert ID. All associations to alert notifications are also removed.   |   
+|/alerts/{alertId}/triggers/{triggerId}   |GET  |Returns a trigger by its ID.   |   
+|/alerts/{alertId}/triggers/{triggerId}   |PUT  |Updates a trigger having the given ID if it's associated with the given alert ID.   |   
+|/alerts/{alertId}/triggers/{triggerId}   |DELETE  |Deletes a trigger having the given ID and removes any associations with the alert or notifications.   |   
+
 
 
 **Resource URL**   
