@@ -1,8 +1,9 @@
-About the API
-=====
-Developers can use the Argus web service API to programmatically work with data collection, visualization, and monitoring. 
-Put together, an example of the full URL to the resource is:
-> https: audit/help
+##About the Web Service API    
+Our Web Service API provides users with fast and reliable access to Argus data. Developers can use the Argus Web Service API to retrieve and manage Argus content. 
+
+###Requests    
+Based on simple REST principles, our Web Service API endpoints return metadata in JSON format.      
+
 
 
 
