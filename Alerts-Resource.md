@@ -4,7 +4,7 @@ Provides methods to retrieve the audit trail history for an Argus object. Audit 
 
 |Endpoint   |Method   |Description   |
 |---|---|---|
-|[/alerts](#Return-an-Alert)   |GET   |Returns an alert.   |
+|[/alerts](#return-an-alert)   |GET   |Returns an alert.   |
 |/alerts   |POST  |Creates an alert.   |   
 |/alerts/{alertId}   |GET  |Returns an alerts by its ID.   |   
 |/alerts/{alertId}  |PUT  |Updates an alert having the given ID.   |   
