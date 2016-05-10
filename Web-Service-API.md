@@ -9,10 +9,14 @@ Based on simple REST principles, our Web Service API endpoints return metadata i
 |GET   |Used for retrieving resources.   |
 |POST   |Used for creating resources.   |  
 |PUT   |Used for changing and replacing resources.   |
-|DELETE   |Used for deleting resources.   |  
+|DELETE   |Used for deleting resources.   |      
+
+###Responses   
+All data is received as a JSON object. The Web API Object Model provides a description of all retrievable objects. 
 
 
 
+##Web Service API Reference    
 
 | Resource  | Description  | Supported HTTPS Method  | Resource URL  |
 |---|---|---|---|
@@ -21,7 +25,7 @@ Based on simple REST principles, our Web Service API endpoints return metadata i
 |[Alerts](Alerts Resource)   |Provide methods to manipulate alerts.   |PUT, POST, GET, DELETE   |/alerts   |
 |[Annotation](Annotation Resource)   |Provides methods to query annotations.   |GET   |/annotations   |
 |[Collection](Collection Resource)   |Provides methods to collect annotation events and metric data.   |PUT, POST, GET, DELETE   |/collection   |
-|[Dashboards](#Dahsboards)   |Provides methods to manipulate dashboards.   |PUT, POST, GET, DELETE   |/dashboards   |
+|[Dashboards](#Dashboards)   |Provides methods to manipulate dashboards.   |PUT, POST, GET, DELETE   |/dashboards   |
 |[Discover](#Discover)   |Provides methods to discovery resources.   |GET   |/discover   |
 |[History](#History)      |Provides methods to examine object history details.   |GET   |/history   |
 |[Management](#Management)   |Provides methods to manage the services.   |PUT, GET   |/management   |
