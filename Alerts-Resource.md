@@ -14,18 +14,18 @@ Provides methods to retrieve the audit trail history for an Argus object. Audit 
 |[/alerts/{alertId}/notifications](#delete-notifications-for-alerts)   |DELETE  |Deletes all notifications for the given alert ID.    |   
 |[/alerts/{alertId}/notifications/{notificationId}](#get-specific-notifications)   |GET   |Returns a notifications by its ID.   |
 |[/alerts/{alertId}/notifications/{notificationId}](#update-specific-notifications)   |PUT  |Updates a notification having the given notification ID if associated with the given alert ID.   |   
-|/alerts/{alertId}/notifications/{notificationId}   |DELETE   |Deletes a notification having the given ID if it's associated with the given alert ID.   |
-|/alerts/{alertId}/notifications/{notificationId}/triggers   |GET   |Returns all the triggers for the given notification ID.   |
-|/alerts/{alertId}/notifications/{notificationId}/triggers   |DELETE   |Disassociates all triggers from the notification having the given notification ID.   |
-|/alerts/{alertId}/notifications/{notificationID}/triggers/{triggerId}   |GET   |Returns a trigger by its ID only if it's associated with the given notification ID.   |    
-|/alerts/{alertId}/notifications/{notificationId}/triggers/{triggerId}   |POST  |Associates the trigger having the given ID to the given notification ID.  |   
-|/alerts/{alertId}/notifications/{notificationId}/triggers/{triggerId}   |DELETE  |Disassociates a trigger having the given ID from the given notification ID.   |   
-|/alerts/{alertId}/triggers   |GET  |Returns all triggers for the given alert ID.   |   
-|/alerts/{alertId}/triggers   |POST  |Creates new triggers fir the given alert ID.   |   
-|/alerts/{alertId}/triggers   |DELETE  |Deletes all triggers for the given alert ID.    |   
-|/alerts/{alertId}/triggers/{triggerId}   |GET  |Returns a trigger by its ID.   |   
-|/alerts/{alertId}/triggers/{triggerId}   |PUT  |Updates a trigger having the given ID if it's associated with the given alert ID.   |   
-|/alerts/{alertId}/triggers/{triggerId}   |DELETE  |Deletes a trigger having the given ID and removes any associations with the alert or notifications.   |   
+|[/alerts/{alertId}/notifications/{notificationId}]{#delete-specific-notifications)   |DELETE   |Deletes a notification having the given ID if it's associated with the given alert ID.   |
+|[/alerts/{alertId}/notifications/{notificationId}/triggers](#get-riggers-for-specific-notifications)   |GET   |Returns all the triggers for the given notification ID.   |
+|[/alerts/{alertId}/notifications/{notificationId}/triggers](#delete-triggers-from-specific-notifications)   |DELETE   |Disassociates all triggers from the notification having the given notification ID.   |
+|[/alerts/{alertId}/notifications/{notificationID}/triggers/{triggerId}](#get-specific-triggers-for-specific-notifications)   |GET   |Returns a trigger by its ID only if it's associated with the given notification ID.   |    
+|[/alerts/{alertId}/notifications/{notificationId}/triggers/{triggerId}](#associates)   |POST  |Associates the trigger having the given ID to the given notification ID.  |   
+|[/alerts/{alertId}/notifications/{notificationId}/triggers/{triggerId}](#disassociate-a-trigger-from-a-notification)   |DELETE  |Disassociates a trigger having the given ID from the given notification ID.   |   
+|[/alerts/{alertId}/triggers](#get-triggers-for-specific-alerts)   |GET  |Returns all triggers for the given alert ID.   |   
+|[/alerts/{alertId}/triggers]{#create-new-triggers)   |POST  |Creates new triggers for the given alert ID.   |   
+|[/alerts/{alertId}/triggers](#delete-triggers)   |DELETE  |Deletes all triggers for the given alert ID.    |   
+|[/alerts/{alertId}/triggers/{triggerId}](#get-specific-triggers)   |GET  |Returns a trigger by its ID.   |   
+|[/alerts/{alertId}/triggers/{triggerId}](#update-specific-triggers)   |PUT  |Updates a trigger having the given ID if it's associated with the given alert ID.   |   
+|[/alerts/{alertId}/triggers/{triggerId}](#delete-specific-triggers-associated-with-an-alert   |DELETE  |Deletes a trigger having the given ID and removes any associations with the alert or notifications.   |   
 
 
 
@@ -373,4 +373,124 @@ DELETE
 |---|---|---|
 |alertId   |biginteger   |   | 
 |notificationId   |biginteger   |   |    
-|triggerId   |biginteger   |   |
+|triggerId   |biginteger   |   |    
+
+
+##Get Triggers for Specific Alerts     
+Get a trigger by its unique ID.
+
+**Resource URL**     
+`/alerts/{alertId}/triggers`       
+
+**Available Version**      
+2.0     
+
+**HTTP Method**   
+GET    
+
+**Path Parameter**    
+
+|Name   |Type   |Description   |
+|---|---|---|
+|alertId   |biginteger   |   | 
+
+
+##Create a New Trigger    
+Create a new trigger having the given ID to the given notification ID.  
+
+**Resource URL**     
+`/alerts/{alertId}/triggers`       
+
+**Available Version**      
+2.0     
+
+**HTTP Method**   
+POST    
+
+**Path Parameter**    
+
+|Name   |Type   |Description   |
+|---|---|---|
+|alertId   |biginteger   |   | 
+|body   |trigger   |   |    
+
+**Body Response**    
+
+##Delete Triggers     
+Delete all triggers for the given alert ID. All associations to alert notification are also removed.  
+
+**Resource URL**     
+`/alerts/{alertId}/triggers`       
+
+**Available Version**      
+2.0     
+
+**HTTP Method**   
+DELETE    
+
+**Path Parameter**    
+
+|Name   |Type   |Description   |
+|---|---|---|
+|alertId   |biginteger   |   |      
+
+##Get Specific Triggers     
+Get triggers by its unique ID.
+
+**Resource URL**     
+`/alerts/{alertId}/triggers/{triggerId}`       
+
+**Available Version**      
+2.0     
+
+**HTTP Method**   
+GET    
+
+**Path Parameter**    
+
+|Name   |Type   |Description   |
+|---|---|---|
+|alertId   |biginteger   |   |      
+|triggerId   |biginteger   |   |      
+
+
+##Update Specific Triggers     
+Update a trigger having the given ID if it's associated with the given alert ID. 
+
+**Resource URL**     
+`/alerts/{alertId}/triggers/{triggerId}`       
+
+**Available Version**      
+2.0     
+
+**HTTP Method**   
+PUT    
+
+**Path Parameter**    
+
+|Name   |Type   |Description   |
+|---|---|---|
+|alertId   |biginteger   |   |      
+|triggerId   |biginteger   |   |     
+|body   |trigger   |   |     
+
+**Response Body**    
+
+##Delete Specific Triggers Associated with an Alert     
+Update a trigger having the given ID if it's associated with the given alert ID. 
+
+**Resource URL**     
+`/alerts/{alertId}/triggers/{triggerId}`       
+
+**Available Version**      
+2.0     
+
+**HTTP Method**   
+DELETE    
+
+**Path Parameter**    
+
+|Name   |Type   |Description   |
+|---|---|---|
+|alertId   |biginteger   |   |      
+|triggerId   |biginteger   |   |     
