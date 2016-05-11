@@ -21,11 +21,11 @@ Provides methods to retrieve the audit trail history for an Argus object. Audit 
 |[/alerts/{alertId}/notifications/{notificationId}/triggers/{triggerId}](#associates)   |POST  |Associates the trigger having the given ID to the given notification ID.  |   
 |[/alerts/{alertId}/notifications/{notificationId}/triggers/{triggerId}](#disassociate-a-trigger-from-a-notification)   |DELETE  |Disassociates a trigger having the given ID from the given notification ID.   |   
 |[/alerts/{alertId}/triggers](#get-triggers-for-specific-alerts)   |GET  |Returns all triggers for the given alert ID.   |   
-|[/alerts/{alertId}/triggers]{#create-new-triggers)   |POST  |Creates new triggers for the given alert ID.   |   
+|[/alerts/{alertId}/triggers](#create-new-triggers)   |POST  |Creates new triggers for the given alert ID.   |   
 |[/alerts/{alertId}/triggers](#delete-triggers)   |DELETE  |Deletes all triggers for the given alert ID.    |   
 |[/alerts/{alertId}/triggers/{triggerId}](#get-specific-triggers)   |GET  |Returns a trigger by its ID.   |   
 |[/alerts/{alertId}/triggers/{triggerId}](#update-specific-triggers)   |PUT  |Updates a trigger having the given ID if it's associated with the given alert ID.   |   
-|[/alerts/{alertId}/triggers/{triggerId}](#delete-specific-triggers-associated-with-an-alert   |DELETE  |Deletes a trigger having the given ID and removes any associations with the alert or notifications.   |   
+|[/alerts/{alertId}/triggers/{triggerId}](#delete-specific-triggers-associated-with-an-alert)   |DELETE  |Deletes a trigger having the given ID and removes any associations with the alert or notifications.   |   
 
 
 
