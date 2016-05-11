@@ -253,3 +253,124 @@ PUT
 |---|---|---|
 |body   |notification   |   |     
 
+
+##Delete Specific Notifications     
+Delete a notification with a specific ID if associated with the given alert ID.  
+
+**Resource URL**     
+`/alerts/{alertId}/notifications/{notificationId}`       
+
+**Available Version**      
+2.0     
+
+**HTTP Method**   
+DELETE    
+
+**Path Parameter**    
+
+|Name   |Type   |Description   |
+|---|---|---|
+|alertId   |biginteger   |   | 
+|notificationId   |biginteger   |   |
+
+
+##Get Triggers for Specific Notifications     
+Get all the triggers for the given notification ID.     
+
+**Resource URL**     
+`/alerts/{alertId}/notifications/{notificationId}/triggers`       
+
+**Available Version**      
+2.0     
+
+**HTTP Method**   
+GET    
+
+**Path Parameter**    
+
+|Name   |Type   |Description   |
+|---|---|---|
+|alertId   |biginteger   |   | 
+|notificationId   |biginteger   |   |
+
+
+##Delete Triggers From Specific Notifications     
+Disassociate all triggers from the notification having the given notification ID.
+
+**Resource URL**     
+`/alerts/{alertId}/notifications/{notificationId}/triggers`       
+
+**Available Version**      
+2.0     
+
+**HTTP Method**   
+DELETE    
+
+**Path Parameter**    
+
+|Name   |Type   |Description   |
+|---|---|---|
+|alertId   |biginteger   |   | 
+|notificationId   |biginteger   |   |
+
+##Get Specific Triggers for Specific Notifications      
+Get a trigger by its ID only if it's associated with the given notification ID. 
+
+**Resource URL**     
+`/alerts/{alertId}/notifications/{notificationId}/triggers/{triggerId}`       
+
+**Available Version**      
+2.0     
+
+**HTTP Method**   
+GET    
+
+**Path Parameter**    
+
+|Name   |Type   |Description   |
+|---|---|---|
+|alertId   |biginteger   |   | 
+|notificationId   |biginteger   |   |    
+|triggerId   |biginteger   |   |
+    
+
+##Associates      
+Get a trigger by its ID only if it's associated with the given notification ID. 
+
+**Resource URL**     
+`/alerts/{alertId}/notifications/{notificationId}/triggers/{triggerId}`       
+
+**Available Version**      
+2.0     
+
+**HTTP Method**   
+POST    
+
+**Path Parameter**    
+
+|Name   |Type   |Description   |
+|---|---|---|
+|alertId   |biginteger   |   | 
+|notificationId   |biginteger   |   |    
+|triggerId   |biginteger   |   |     
+
+
+##Disassociate a Trigger From a Notification     
+Disassociate a trigger having the given ID from the given notification ID. The trigger is not deleted from the alert. 
+
+**Resource URL**     
+`/alerts/{alertId}/notifications/{notificationId}/triggers/{triggerId}`       
+
+**Available Version**      
+2.0     
+
+**HTTP Method**   
+DELETE    
+
+**Path Parameter**    
+
+|Name   |Type   |Description   |
+|---|---|---|
+|alertId   |biginteger   |   | 
+|notificationId   |biginteger   |   |    
+|triggerId   |biginteger   |   |
