@@ -14,7 +14,7 @@ Provides methods to retrieve the audit trail history for an Argus object. Audit 
 |[/alerts/{alertId}/notifications](#delete-notifications-for-alerts)   |DELETE  |Deletes all notifications for the given alert ID.    |   
 |[/alerts/{alertId}/notifications/{notificationId}](#get-specific-notifications)   |GET   |Returns a notifications by its ID.   |
 |[/alerts/{alertId}/notifications/{notificationId}](#update-specific-notifications)   |PUT  |Updates a notification having the given notification ID if associated with the given alert ID.   |   
-|[/alerts/{alertId}/notifications/{notificationId}]{#delete-specific-notifications)   |DELETE   |Deletes a notification having the given ID if it's associated with the given alert ID.   |
+|[/alerts/{alertId}/notifications/{notificationId}](#delete-specific-notifications)   |DELETE   |Deletes a notification having the given ID if it's associated with the given alert ID.   |
 |[/alerts/{alertId}/notifications/{notificationId}/triggers](#get-riggers-for-specific-notifications)   |GET   |Returns all the triggers for the given notification ID.   |
 |[/alerts/{alertId}/notifications/{notificationId}/triggers](#delete-triggers-from-specific-notifications)   |DELETE   |Disassociates all triggers from the notification having the given notification ID.   |
 |[/alerts/{alertId}/notifications/{notificationID}/triggers/{triggerId}](#get-specific-triggers-for-specific-notifications)   |GET   |Returns a trigger by its ID only if it's associated with the given notification ID.   |    
