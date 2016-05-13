@@ -1,24 +1,17 @@
 ***
-Provides methods to authenticate users.    
+#Web API Authentication Endpoints
+Provides methods to authenticate users.      
 
-##Resource URL   
-[auth/login](###/authlogin)    
-[auth/logout](###/auth/logout)   
+|Endpoint   |Method   |Description   |
+|---|---|---|
+|[auth/login](###/authlogin)   |POST   |Authenticates a user session.   |  
+|[auth/logout](###/auth/logout)    |GET   |Terminates a user session.   |     
 
-
-
-###/auth/login    
-
-**Description**   
+##/auth/login    
 Authenticates a user session.   
- 
-**Formats**  
-JSON
-
 
 **Available Version**  
 2.0
-
 
 **HTTP Methods**  
 POST
@@ -33,23 +26,16 @@ POST
 `{"username":"abc","password":"xyz"}`
 
 ***
-###/auth/logout
-
-**Description**   
+##/auth/logout
 Terminates a user session.   
-
-**Formats**  
-JSON
-
 
 **Available Version**  
 2.0
 
-
 **HTTP Methods**  
 GET
 
-**Returns**   
+**GET Response**   
 
 |Result Type   |Description   |
 |---|---|
