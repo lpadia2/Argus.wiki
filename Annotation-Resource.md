@@ -1,23 +1,22 @@
 ***
-##Annotation Resources
-Performs an annotation query using the given expression. It also downloads annotations in CVS format. 
+#Web API Annotation Endpoints
+Performs an annotation query using the given expression. It also downloads annotations in CVS format.    
+
+|Endpoint   |Method   |Description   |
+|---|---|---|
+|[/annotations](#/annotations)   |GET  |  |
 
 
-**Resource URL**   
-`/annotations`
-
-**Formats**  
-JSON
-
+##/annotations
+Downloads annotations in CSV format. 
 
 **Available Version**  
 2.0
 
-
 **HTTP Methods**  
 GET
 
-**Get Request Parameters**   
+**Get Query Parameters**   
 
 |Name   |Type   |Description   |
 |---|---|---|
