@@ -1,17 +1,17 @@
-##Collection Resources 
-Resource for collected annotation and metric data.
 ***
+#Web API Collection Endpoints 
+Resource for collected annotation and metric data.     
 
-**Resource URL**   
-`/collection/annotations`
+|Endpoint   |Method   |Description   |
+|---|---|---|
+|[/collection/annotations](#/collection/annotations)   |POST   |Submits externally collected annotation data.   |
+|[/collection/metrics](#/collection/metrics)   |POST   |Submits externally collected annotation data.   |     
 
-**Formats**  
-JSON
-
+##/collection/annotations
+Submits externally collected annotation data.   
 
 **Available Version**  
 2.0
-
 
 **HTTP Methods**  
 POST
@@ -20,23 +20,14 @@ POST
 
 |Name   |Type   |Description   |
 |---|---|---|
-|body   |list   |Submitts externally collected annotation data.   |
-
- 
-
-***
+|body   |list   |   |      
 
 
-**Resource URL**   
-`/collection/metrics`
-
-**Formats**  
-JSON
-
+##/collection/metrics
+Submits externally collected metric data.    
 
 **Available Version**  
 2.0
-
 
 **HTTP Methods**  
 POST
@@ -45,4 +36,4 @@ POST
 
 |Name   |Type   |Description   |
 |---|---|---|
-|body   |list   |Submits externally collected metric data.   |
+|body   |list   |   |
