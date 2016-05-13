@@ -20,7 +20,6 @@
   * [Alerts Resource](Alerts Resource)
   * [Audit Resource](Audit Resource)
   * [Authentication Resource](Authentication Resource)
-  * [Alerts Resource](Alerts Resource)
   * [Annotation Resource](Annotation Resource)
   * [Collection Resource](Collection Resource)
   * [Dashboard Resource](Dashboard Resource)
