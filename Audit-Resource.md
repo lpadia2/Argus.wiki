@@ -1,25 +1,21 @@
 ***
+#Web API Audit Endpoints    
 Provides methods to retrieve the audit trail history for an Argus object. Audit trails provide a history of changes and other events for an object. 
 
-
-##Resource URL   
-[/audit/{id}](###/audit/{id})     
-[/audit/entity/{entityid}](###/audit/entity/{entityid})    
-
-###/audit/{id}
+|Endpoint   |Method   |Description   |
+|---|---|---|
+|[/audit/{id}](#/audit/{id})       |GET   |Returns the audit trail for a given ID.   |    
+|[/audit/entity/{entityid}](#/audit/entity/{entityid})    |GET   |Returns the audit trails for an entity.    |
+ 
+##/audit/{id}
 **Description**    
-Returns the audit trail for a given Id.
-
-**Formats**  
-JSON
-
+Returns the audit trail for a given Id.      
 
 **Available Version**  
-2.0
-
+2.0      
 
 **HTTP Methods**  
-GET
+GET      
 
 **Get Response Parameters**   
 
@@ -40,14 +36,11 @@ GET
     }]
 
 ***   
-###/audit/entity/{entityid}    
+##/audit/entity/{entityid}    
 
 **Description**
 Returns the audit trails for an entity.    
-
-**Formats**   
-JSON    
-
+ 
 **Available Version**    
 2.0    
 
