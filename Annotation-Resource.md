@@ -1,6 +1,6 @@
 ***
 #Web API Annotation Endpoints
-Performs an annotation query using the given expression. It also downloads annotations in CVS format.    
+Performs an annotation query using the given expression.    
 
 |Endpoint   |Method   |Description   |
 |---|---|---|
