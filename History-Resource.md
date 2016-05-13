@@ -18,7 +18,14 @@ Returns the job history for the given job ID
 2.0   
 
 **HTTP Method**  
-GET   
+GET    
+
+**Query Parameters**     
+
+|Name    |Type     |Description|
+|---|---|---|   
+|limit   |biginteger     |      |     
+|status    |jobstatus     |     |     
 
 
 ##Job ID History     
@@ -33,3 +40,8 @@ Returns the job history for the given job history ID.
 **HTTP Method**     
 GET     
 
+**Path Parameter**     
+
+|Name    |Type     |Description|
+|---|---|---|   
+|id   |biginteger     |      |       
