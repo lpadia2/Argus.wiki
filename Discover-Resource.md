@@ -18,14 +18,15 @@ Discover schema records.
 **HTTP Method**      
 GET     
 
-**Query Parameters**  
-|Name   |Type   |Description   |
-|---|---|---|
+**Query Parameters**   
+
+|Name   |Type   |Description   |      
+|---|---|---|      
 |namespace   |string   |Name of the metric.   |  
-|scope   |string   |The scope of the metric.   |  
-|metric  |string   |Name of the times series metric.   |  
-|tagk   |string   |A map of tag key value pairs for the metric.   |  
-|tagv   |string   |A map of tag key value pairs for the metric.   |  
-|limit  |int   |   |  
-|page   |int   |   |  
-|type   |string    |   |  
+|scope     |string   |The scope of the metric.   |  
+|metric     |string   |Name of the times series metric.   |  
+|tagk     |string   |A map of tag key value pairs for the metric.   |  
+|tagv     |string   |A map of tag key value pairs for the metric.   |  
+|limit     |int   |   |  
+|page     |int   |   |  
+|type     |string    |   |  
