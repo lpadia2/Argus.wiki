@@ -10,8 +10,6 @@
 ###[Configuration](Configuration)
 ###[Data Model](Data Model)
 ###[Transforms](Transforms)
-
-
 ###[Web Service API](Web Service API)
 * [Alerts](Alerts Resource)
 * [Annotations](Annotation Resource)
