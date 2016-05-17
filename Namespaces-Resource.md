@@ -40,7 +40,7 @@ Creates a new namespace.
 Returns namespaces owned by user.  
 
 **Resource URL**     
-`/namespace`     
+`/namespace/{namespaceId}`     
 
 **Available Version**     
 2.0     
