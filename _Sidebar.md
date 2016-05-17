@@ -1,4 +1,3 @@
-[[[https://drive.google.com/file/d/0BwzNNp7SM00xOUxVOV9kTWFoSmc/view?usp=sharing|alt="Argus Logo"|height=210px|width=210px]]]
 ***
 ##Argus
 * [Home](Home)
