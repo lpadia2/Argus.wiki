@@ -13,18 +13,18 @@
 
 
 ###[Web Service API](Web Service API)
-* [Alerts Resource](Alerts Resource)
-* [Annotation Resource](Annotation Resource)
-* [Audit Resource](Audit Resource)
-* [Authentication Resource](Authentication Resource)
-* [Collection Resource](Collection Resource)
-* [Dashboard Resource](Dashboard Resource)
-* [Discover Resource](Discover Resource)
-* [History Resource](History Resource)
-* [Management Resource](Management Resource)
-* [Metrics Resource](Metrics Resource)
-* [Namespaces Resource](Namespaces Resource)
-* [Users Resource](Users Resource)
+* [Alerts](Alerts Resource)
+* [Annotations](Annotation Resource)
+* [Audit](Audit Resource)
+* [Authentication](Authentication Resource)
+* [Collection](Collection Resource)
+* [Dashboards](Dashboard Resource)
+* [Discover](Discover Resource)
+* [History](History Resource)
+* [Management](Management Resource)
+* [Metrics](Metrics Resource)
+* [Namespaces](Namespaces Resource)
+* [Users](Users Resource)
 
 
 
