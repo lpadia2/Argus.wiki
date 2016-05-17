@@ -6,8 +6,8 @@ Provides methods for namespaces.
 |---|---|---|
 |[/namespace](#namespaces)  |GET  |Returns namespaces owned by user.  |   
 |[/namespace](#create-namespaces)  |POST   |Creates a new namespace.  |
-
-
+|[/namespace/{namespaceId}](#update-namespaces)  |PUT   |Updates a namespace.  |
+|[/namespace/{namespaceId}/users](#update-users)  |PUT   |update users who are allowed to use this namespace.  |
 
 ##Namespaces
 Returns namespaces owned by user.  
@@ -19,8 +19,7 @@ Returns namespaces owned by user.
 2.0     
 
 **Parameters**    
-No parameters needed. 
-
+No parameters needed.    
 
 ##Create Namespaces
 Creates a new namespace. 
@@ -36,3 +35,38 @@ Creates a new namespace.
 |Name  |Type  |Description  |
 |---|---|---|
 |namespace  |body  |null  |    
+
+##Update Namespaces
+Returns namespaces owned by user.  
+
+**Resource URL**     
+`/namespace`     
+
+**Available Version**     
+2.0     
+
+**Path Parameters**     
+
+|Name  |Type  |Description  |
+|---|---|---|
+|namespaceId  |biginteger  |null  |    
+
+**Response Body**
+
+
+##Upadate Users
+Update users who are allowed to use this namespace.
+
+**Resource URL**     
+`/namespace/{namespaceId}/users`     
+
+**Available Version**     
+2.0     
+
+**Path Parameters**     
+
+|Name  |Type  |Description  |
+|---|---|---|
+|namespaceId  |biginteger  |null  |    
+
+**Response Body**
