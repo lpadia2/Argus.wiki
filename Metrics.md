@@ -1,4 +1,4 @@
-> [Argus User Guide](User Guide)
+[Argus User Guide](User Guide)
 
 #Working With Metrics  
 Most of the functionality of Argus revolves around the manipulation of metrics. This section describes in detail how a metric is represented in Argus and how to query and transform metrics.      
