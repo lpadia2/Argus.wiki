@@ -1,6 +1,13 @@
-### Setting up Argus:
+Argus is highly scalable time-series monitoring and alerting system. it allows storing of metric data as time-series as well as event data in the form of annotations. It has an extensible query language along with a huge set of transforms that can be applied to raw metric data. Currently, it allows for evaluated alerts that can be configured with triggers and notifications. 
 
-Argus is currently built on top of OpenTSDB(for storing metric time-series data and annotations), RDMBS(for storing Dashboard and Alert metadata), Kafka, an LDAP server(Argus is user-aware. It authenticates each call for a user against this LDAP server) and an optional Redis cache.
+### Setting Up Argus
+
+Argus is built on top of OpenTSDB, RDMBS, Kafka, and a LDAP server. Argus authenticates each call for a user against the LDAP server and an optional Redis cache.
+* OpenTSDB - stores metric time-series data and annotations
+* RDMBS - stores dashboard and alert metadata
+* Kafka - messaging system
+* LDAP server -authenticates users
+* Redis - cache
 
 Instructions on installing these can be found at the following links:
 
@@ -11,24 +18,19 @@ Instructions on installing these can be found at the following links:
 
 You also need a web servlet container to run the war file that gets built as part of the build process. We use Tomcat. Instructions on getting tomcat up and running can be found [here](https://tomcat.apache.org/tomcat-7.0-doc/appdev/installation.html).
 
-Once you all these components up and running, it’s time now to download Argus, build it and configure and deploy it in a local environment.
+Once you all these components up and running, it’s time to download, build, configure, and deploy Argus in a local environment.
 
-### Download Argus source and build it:
+#### Download Source and Build
 
-- Download Argus from Github.
-
-[[images/git_clone.png]]
-
-- cd into the Argus directory and list all the files.
-
-[[images/all_dirs.png]]
-
-  * ArgusCore - This is the core directory which contains all the business services.
-  * ArgusClient - We will talk about this in detail at a later point. 
-  * ArgusWebServices - This contains RESTFul services that wrap the core services and expose them to users as web service endpoints. 
-  * ArgusWeb - This is Argus stock UI. Argus embraces a complete service-oriented architecture. To that end, our UI contains no dynamic content, just static js, css and html5 that eventually call into the web service endpoints.
-  * argus-build.properties - These are the properties that are used for two specific purposes, which are configuring the build of Argus and specifying the runtime configuration for integration tests.  The only required properties are those that start with ‘build.*”.  Optionally you can set any other Argus runtime configuration in order to wire up Argus to systems required to run the integration tests.  Below is an example configuration file.
-
+1. Download Argus from Github.      
+[[images/git_clone.png]]     
+2. cd into the Argus directory and list all the files.     
+[[images/all_dirs.png]]     
+ * **ArgusCore** - This is the core directory which contains all the business services.
+ * **ArgusClient** - We will talk about this in detail at a later point. 
+ * **ArgusWebServices** - This contains RESTFul services that wrap the core services and expose them to users as web service endpoints. 
+ * **ArgusWeb** - This is Argus stock UI. Argus embraces a complete service-oriented architecture. To that end, our UI contains no dynamic content, just static js, css and html5 that eventually call into the web service endpoints.
+ * **argus-build.properties** - Properties that are used for configuring the build of Argus and specifying the runtime configuration for integration tests. The only required properties are those that start with ‘build.*”. Optionally, you can set any other Argus runtime configuration in order to wire up Argus to systems required to run the integration tests.  Below is an example configuration file.      
 ```java
 /* 
 The persistence unit definition. Here we’re using in memory derby. 
@@ -62,30 +64,32 @@ service.property.tsdb.endpoint.read=http://tsdbreadendpoint:4466
 service.property.tsdb.endpoint.timeout=10000
 service.property.tsdb.endpoint.write=http://tsdbwriteendpoint:4477
 ```
-- Return back to the parent Argus directory.
-- Once you have correctly set the above properties, run maven install/package within Argus directory. (Make sure you have maven installed on your system before you run this command). At the end of this command, you should see something like this:
-
-[[images/mvn_install_success.png]]
-	
-If everything went well, the build process should have created a target directory under each of the above mentioned projects (except for ArgusWeb). We will need the following 2 deployables:
+[3](). Return back to the parent Argus directory.     
+4. Once you have correctly set the properties, run maven install/package within Argus directory. `Note: Make sure you have maven installed on your system before you run this command.` At the end of this command, you should see something like this.     
+[[images/mvn_install_success.png]]     	
+5. If everything went well, the build process should have created a target directory under each of the above mentioned projects (except for ArgusWeb). We will need the following deployables:     
 ```
 ArgusWebServices/target/argus-webservices-version-SNAPSHOT.war
 ArgusClient/target/argus-client-version-SNAPSHOT-jar-with-dependencies.jar
-```
+```     
+[6](). Before you can deploy the web application archive (.war) file that got generated as part of the above process, let’s see how we can configure Argus to use the different services (OpenTSDB, Kafka, Redis etc.) mentioned at the beginning of the quick start guide.
 
-Before you can deploy the web application archive (.war) file that got generated as part of the above process, let’s see how we can configure Argus to use the different services (OpenTSDB, Kafka, Redis etc.) mentioned at the beginning of the quick start guide.
 
-### Configure Argus:
+#### Configure Argus  
+
 
 Check out the [configuration](Configuration) page to see how you can configure Argus. 
 
-### Deploy the Web Services:
 
-You can now deploy the argus-webservices-<version>-SNAPSHOT.war which was generated by the above build process into your Tomcat webapps directory (or any other server’s respective apps directory).
-Start tomcat (or your favourite web server) and navigate to the following url:
+#### Deploy the Web Services
+
+
+Now, you can deploy the argus-webservices-<version>-SNAPSHOT.war which is generated by the above build process into your Tomcat webapps directory (or any other server’s respective apps directory).    
+
+1. Start Tomcat (or your favourite web server) and navigate to the following url:
 	
 http://localhost:port_web_server_listens_on/name_of_your_war/help
 
-You should see a page like this:
+2. You should see the following page.
 
 [[images/argusws_help.png]]
