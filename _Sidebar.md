@@ -7,7 +7,7 @@
 [Getting Started](Getting Started)         
 * [Configuration](Configuration)       
 
-####[User Guide](User Guide)
+###[User Guide](User Guide)
 [Metrics](Metrics)      
 [Annotations](Annotations)      
 [Alerts](Alerts)      
