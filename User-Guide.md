@@ -5,7 +5,7 @@ This guide aims to be the authoritative resource on how to work with
 The Argus user interface provide core functionality for the service. It's written completely on top of the web services with no other dependencies. While it's designed to serve most use cases, it's understood that there may be a need to develop or integrate other visualization frameworks to serve more exoti use cases. We encourage users to do so and hope that in those cases, the default user interface can serve as a reference implementation for further development.        
 
 ###Authentication
-#####Loggin In     
+####Loggin In     
 Argus, once configured to authenticate against an LDAP endpoint provides a simple authentication form from which you log in. Simply enter your username with or without your domain suffix, along with your password. Press the enter key or click the login button to initiate the login.      
 
 **Login Page**   
