@@ -157,6 +157,9 @@ Metric data published to Argus is validated immediately, but not committed immed
 
 > **TIP**: Detailed information about metric publishing can be found in the description of the /collection/metrics endpoint section of the [Web Services section](Web Service API).    
 
+
+######Sample Metric Payload
+
 ````
 [
       {  
