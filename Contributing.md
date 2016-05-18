@@ -20,5 +20,4 @@ Please refer to each project's style guidelines and guidelines for submitting pa
 ##Copyright and Licensing
 
 ##FAQ
-I'm a Salesforce employee. How can I join the Argus Organization?    
-Can I contribute code written by others?
+<Add link to FAQ>
