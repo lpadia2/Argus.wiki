@@ -1,4 +1,4 @@
-#Contributing to Argus Open Source Projects
+#Contributing to Argus Projects
 Argus welcomes contributions to our open source projects on Github.
 
 ##Issues
