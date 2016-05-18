@@ -5,7 +5,7 @@
 [Contributing](Contributing)    
 [FAQ](FAQ)     
 [Getting Started](Getting Started)         
-* [Configuration](Configuration)       
+- [Configuration](Configuration)       
 
 ###[User Guide](User Guide)
 [Metrics](Metrics)      
