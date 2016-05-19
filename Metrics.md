@@ -160,7 +160,7 @@ Metric data published to Argus is validated immediately, but not committed immed
 
 ######Sample Metric Payload
 
-````
+````Java
 [
       {  
       "scope":"jvm",
