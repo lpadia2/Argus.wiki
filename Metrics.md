@@ -47,7 +47,7 @@ Namespaces are generated at the request of a user using the /namespace web servi
 
 > **TIP**: It’s recommended to use dotted names to indicate naming hierarchy. Ordering of name segments should be chosen such that the most distinct value appears first. For example, “sanfrancisco.california.unitedstates”.     
 
->**TIP**: Be judicious in your use of tags. Keep the tag count for metrics low and the range of values small. Don’t store unbounded data, such as timestamps, in tags. Doing so will have a significant negative impact on query performance.     
+>**TIP**: Be judicious in your use of tags. Keep the tag count for metrics low (maximum allowed is 7) and the range of values small. Don’t store unbounded data, such as timestamps and ids in tags. Doing so will have a significant negative impact on query performance.     
 
 ##Viewing Metrics
 Metrics can be viewed from the ‘View Metrics’ page which can be reached by clicking on the ‘Metrics’ link in the navigation bar.  The page consists of a simple text input field into which a query can be entered.  Clicking on the ‘Go’ button submits the query and renders the resulting metric data onto the page.  If the query consists of a simple metric expression having no transforms applied, any event annotations associated with the resulting time series will also be rendered.    
