@@ -24,7 +24,7 @@ Clicking the **Triggers** button displays all triggers. The triggers are associa
 
 
 Argus supports the following notifiers:     
-1. **Audit notifier** writes the notification to Argus database. Subscriptions field should be left blank for Audit notifier.
+1. **Audit notifier** writes the notification to Argus database. Subscriptions field should be left blank for Audit notifier.     
 2. **Email notifier** sends an email to subscribers whose email addresses are mentioned in Subscriptions field. Subscription field contains list of email addresses separated by a comma.
 
 
