@@ -7,8 +7,7 @@ The Argus user interface provide core functionality for the service. It's writte
 ###Authentication
 ####Loggin In     
 Argus, once configured to authenticate against an LDAP endpoint provides a simple authentication form from which you log in. Simply enter your username with or without your domain suffix, along with your password. Press the enter key or click the login button to initiate the login.      
-
-**Login Page**   
+  
 If authentication is successful, you are redirected to the Dashboard listing page. If authentication does not succeed, you are notified via a banner and remain on the login page.    
 
 ####Logging Out
