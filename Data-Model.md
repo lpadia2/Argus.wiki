@@ -1,4 +1,5 @@
 [User Guide](User Guide)
+***
 
 # Argus Data Model Reference
 
