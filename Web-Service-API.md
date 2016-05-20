@@ -1,3 +1,6 @@
+[User Guide](User Guide)
+***
+
 ##About the Web Service API    
 Our Web Service API provides users with fast and reliable access to Argus data. You can use the Argus Web Service API to retrieve and manage Argus content. 
 
