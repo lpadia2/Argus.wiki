@@ -8,12 +8,13 @@
 - [Configuration](Configuration)       
 
 ###[User Guide](User Guide)
-[Metrics](Metrics)      
+[Alerts](Alerts)         
 [Annotations](Annotations)      
-[Alerts](Alerts)      
-[Dashboards](dashboards)     
+[Data Discovery](data discovery) 
+[Dashboards](dashboards)  
+[Metrics](Metrics)     
 [Namespaces](namespaces)     
-[Data Discovery](data discovery)      
+     
 
 ####[Data Model](Data Model)
 ####[Transforms](Transforms)
