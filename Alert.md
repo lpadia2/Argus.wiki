@@ -1,3 +1,5 @@
+[Data Model](Data Model)
+
 ### Alert
 
 The Alert object encapsulates information used to evaluate time series for various triggering conditions and to send notification if necessary.
