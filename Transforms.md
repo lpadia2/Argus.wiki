@@ -5,35 +5,48 @@ Metric query grammar includes a wide variety of utility transforms. These transf
 
 In the syntax examples in this reference, the <time_series> token represents the result of either a <time_series> or a <transform>. All metric queries and transforms are multiple input multiple output, however they may return one or more time series in the result set, depending on the behaviour of specific transforms.
 
-|     |     |
+|Transforms     | Description    |
 |---|---|
-|[ABOVE](#above)   |        |      | |[RANGE](#range)|
-|[ABSOLUTE](#absolute)    |    |  |  |[SCALE](#scale)|
-|[ALIAS](#alias)     |    |    |[HIGHEST](#highest)  |[MIN](#min)  |[SCALE_V](#scale_v)|
-|[AVERAGE](#average)    |     |[INCLUDE](#include)  |[MOVING](#moving)  |[SHIFT](#shift)|
-|[BELOW](#below)     |    |  |[NORMALIZE](#normalize)  |[SORT](#sort)|
-|[COUNT](#count)     |    |  |[NORMALIZE_V](#normalize_v)  |[SUM](#sum)|
-|[CULL_ABOVE](#cull_above)   |   | |[PERCENTILE](#percentile)  |[SUM_V](#sum_v)|
-|[CULL_BELOW](#cull_below)     |    |  |[PROPAGATE](#propagate)  |[UNION](#union)|
-|[DERIVATIVE](#derivative)
-|[DEVIATION](#deviation)
-|[DIFF](#diff) 
-|[DIFF_V](#diff_v)
-|[DIVIDE](#divide) 
-|[DIVIDE_V](#divide_v) 
+|[ABOVE](#above)|Culls all input metrics whose set of data point values, when evaluated, are not above the numerical limit.|
+|[ABSOLUTE](#absolute)|Converts the data point values to their corresponding absolute value.|
+|[ALIAS](#alias)    | Transforms the name one or more metrics. |
+|[AVERAGE](#average)   |Calculates the average of all values at each timestamp.   |
+|[BELOW](#below)    |Culls all input metrics whose set of data point values are not below the numerical limit. |
+|[CONSECUTIVE](#consecutive)|Returns all data points that are consecutive.|
+|[COUNT](#count)|Calculates a metric having a set of timestamps.|
+|[CULL_ABOVE](#cull_above)  |Removes data points from metrics if the value is above a limit.|
+|[CULL_BELOW](#cull_below)  |Removes data points from metrics id the value is below a limit  |
+|[DERIVATIVE](#derivative)| |
+|[DEVIATION](#deviation)|Calculates the standard deviation per timestamp for a collection of input series, or the standard deviation for all data points for a single input series.|
+|[DIFF](#diff)|Calculates an arithmetic difference.| 
+|[DIFF_V](#diff_v)|Calculates and arithmetic difference using a vector of subtrahends to be subtracted from each input time series.|
+|[DIVIDE](#divide)|Calculates a quotient.| 
+|[DIVIDE_V](#divide_v) |Calculates a quotient using a vector of divisors to be divided into each time series. |
 |[DOWNSAMPLE](#downsample) 
 |[EXCLUDE](#exclude) 
 |[FILL](#fill) 
 |[FILL_CALCULATE](#fill_calculate)
 |[GROUP](#group)
+|[HIGHEST](#highest)
+|[INCLUDE](#include)
 |[INTEGRAL](#integral)
 |[JOIN](#join)
 |[LIMIT](#limit) 
 |[LOG](#log)
 |[LOWEST](#lowest) 
 |[MAX](#max)|
-
-
+|[MIN](#min)  |
+|[MOVING](#moving)
+|[NORMALIZE](#normalize)
+|[NORMALIZE_V](#normalize_v)
+|[PERCENTILE](#percentile)
+|[PROPAGATE](#propagate)
+|[RANGE](#range)|
+|[SCALE](#scale)|
+|[SORT](#sort)|
+|[SUM](#sum)|
+|[SUM_V](#sum_v)|
+|[UNION](#union)|
 
 
 ##ABOVE
