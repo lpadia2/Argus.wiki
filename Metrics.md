@@ -6,7 +6,7 @@ Most of the functionality of Argus revolves around the manipulation of metrics. 
 > **Note**: In the grammar examples throughout this documentation, brackets [] denote optional elements and angle brackets <> denote mandatory elements.      
 
 ##Metric Identifier
-For all components of a metric that are identified by a name, that name is restricted to a subset of valid characters. Attempting to identify metrics using characters outside of this subset result in an error.     
+For all components of a metric that are identified by a name, the name is restricted to a subset of valid characters. Attempting to identify metrics using characters outside of this subset result in an error.     
 
 |Allowed Identifier Characters|
 |:---:|
