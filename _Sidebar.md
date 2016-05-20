@@ -10,7 +10,7 @@
 ###[User Guide](User Guide)
 [Alerts](Alerts)         
 [Annotations](Annotations)      
-[Data Discovery](data discovery) 
+[Data Discovery](data discovery)       
 [Dashboards](dashboards)  
 [Metrics](Metrics)     
 [Namespaces](namespaces)     
