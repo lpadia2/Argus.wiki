@@ -1,3 +1,5 @@
+[Data Model](Data Model)
+
 ### Credentials
 
 The Credentials object encapsulates principal login information used to authenticate.
