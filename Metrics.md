@@ -3,7 +3,7 @@
 #Working With Metrics  
 Most of the functionality of Argus revolves around the manipulation of metrics. This section describes in detail how a metric is represented in Argus and how to query and transform metrics.      
 
-> Note: In the grammar examples throughout this documentation, brackets [] denote optional elements and angle brackets <> denote mandatory elements.      
+> **Note**: In the grammar examples throughout this documentation, brackets [] denote optional elements and angle brackets <> denote mandatory elements.      
 
 ##Metric Identifier
 For all components of a metric that are identified by a name, that name is restricted to a subset of valid characters. Attempting to identify metrics using characters outside of this subset result in an error.     
