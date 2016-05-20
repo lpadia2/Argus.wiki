@@ -1,18 +1,39 @@
+[User Guide](User Guide)
+***
 
 Metric query grammar includes a wide variety of utility transforms. These transforms can take as their input time series data, either as the result of a metric query or of another transform. Transforms may also require constants as parameters. Constant values are specified by a ‘$’ prefix.
 
 In the syntax examples in this reference, the <time_series> token represents the result of either a <time_series> or a <transform>. All metric queries and transforms are multiple input multiple output, however they may return one or more time series in the result set, depending on the behaviour of specific transforms.
 
-|     |     |    | |
-|---|---|---|---|--|
-|[ABOVE](#above)   |[DERIVATIVE](#derivative)        |[FILL](#fill)       |[LOWEST](#lowest)  |[RANGE](#range)|
-|[ABSOLUTE](#absolute)    |[DEVIATION](#deviation)    |[FILL_CALCULATE](#fill_calculate)  |[MAX](#max)  |[SCALE](#scale)|
-|[ALIAS](#alias)     |[DIFF](#diff)     | [GROUP](#group)   |[HIGHEST](#highest)  |[MIN](#min)  |[SCALE_V](#scale_v)|
-|[AVERAGE](#average)    |[DIFF_V](#diff_v)     |[INCLUDE](#include)  |[MOVING](#moving)  |[SHIFT](#shift)|
-|[BELOW](#below)     |[DIVIDE](#divide)     |[INTEGRAL](#integral)  |[NORMALIZE](#normalize)  |[SORT](#sort)|
-|[COUNT](#count)     |[DIVIDE_V](#divide_v)     |[JOIN](#join)  |[NORMALIZE_V](#normalize_v)  |[SUM](#sum)|
-|[CULL_ABOVE](#cull_above)   |[DOWNSAMPLE](#downsample)    |[LIMIT](#limit)  |[PERCENTILE](#percentile)  |[SUM_V](#sum_v)|
-|[CULL_BELOW](#cull_below)     |[EXCLUDE](#exclude)     |[LOG](#log)  |[PROPAGATE](#propagate)  |[UNION](#union)|
+|     |     |
+|---|---|
+|[ABOVE](#above)   |        |      | |[RANGE](#range)|
+|[ABSOLUTE](#absolute)    |    |  |  |[SCALE](#scale)|
+|[ALIAS](#alias)     |    |    |[HIGHEST](#highest)  |[MIN](#min)  |[SCALE_V](#scale_v)|
+|[AVERAGE](#average)    |     |[INCLUDE](#include)  |[MOVING](#moving)  |[SHIFT](#shift)|
+|[BELOW](#below)     |    |  |[NORMALIZE](#normalize)  |[SORT](#sort)|
+|[COUNT](#count)     |    |  |[NORMALIZE_V](#normalize_v)  |[SUM](#sum)|
+|[CULL_ABOVE](#cull_above)   |   | |[PERCENTILE](#percentile)  |[SUM_V](#sum_v)|
+|[CULL_BELOW](#cull_below)     |    |  |[PROPAGATE](#propagate)  |[UNION](#union)|
+|[DERIVATIVE](#derivative)
+|[DEVIATION](#deviation)
+|[DIFF](#diff) 
+|[DIFF_V](#diff_v)
+|[DIVIDE](#divide) 
+|[DIVIDE_V](#divide_v) 
+|[DOWNSAMPLE](#downsample) 
+|[EXCLUDE](#exclude) 
+|[FILL](#fill) 
+|[FILL_CALCULATE](#fill_calculate)
+|[GROUP](#group)
+|[INTEGRAL](#integral)
+|[JOIN](#join)
+|[LIMIT](#limit) 
+|[LOG](#log)
+|[LOWEST](#lowest) 
+|[MAX](#max)|
+
+
 
 
 ##ABOVE
