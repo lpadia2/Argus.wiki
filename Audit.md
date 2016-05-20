@@ -1,3 +1,5 @@
+[Data Model](Data Model)
+
 ### Audit
 
 The Audit object encapsulates change information for data model objects.
