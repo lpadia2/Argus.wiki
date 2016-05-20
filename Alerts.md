@@ -31,7 +31,9 @@ A trigger is created with default data. **Inertia Mills** is a time period in mi
 **Secondary Threshold**
 
 ##Creating a Notification
-Notification defines how you are notified when the trigger fires. Notification can be associated with more than one trigger.     
+Notification defines how you are notified when the trigger fires. 
+
+>**NOTE**: Notifications can be associated with more than one trigger.     
      
 To create a notification, click the **Notifications** tab and then click the **add** button.       
 
