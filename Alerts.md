@@ -1,3 +1,5 @@
+[User Guide](User Guide)
+
 #Working With Alerts
 Argus evaluates alerts on metric data and notifies users when trigger thresholds are exceeded. Once created, alertes will be scheduled and executed as per the CRON entry specified at the time of alert creation. The alert is associated with at least one trigger and one notification. The trigger may be associated with more than one notification and notification may be associated with more than one trigger.     
 
