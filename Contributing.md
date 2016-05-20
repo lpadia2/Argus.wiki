@@ -18,7 +18,7 @@ Please refer to each project's style guidelines and guidelines for submitting pa
 **NOTE**: Be sure to merge the latest from "upstream" before making a pull request!
 
 ##Copyright and Licensing
-[Argus license](Argus/LICENSE.txt)
+[Argus license](https://github.com/SalesforceEng/Argus/blob/master/LICENSE.txt)
 
 ##FAQ
 <Add link to FAQ>
