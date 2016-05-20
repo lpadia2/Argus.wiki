@@ -1,3 +1,5 @@
+[Data Model](Data Model)
+
 ### Trigger
 
 The Trigger object encapsulates information about alert conditions for which to send notification.
