@@ -1,3 +1,5 @@
+[Data Model](Data Model)
+
 ### Dashboard
 
 The dashboard object encapsulates information that can be used by a visualization framework to render a dashboard.  The dashboard content is specific to the visualization framework.  Argus web services do not support rendering of metric data or dashboards.
