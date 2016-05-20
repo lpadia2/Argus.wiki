@@ -1,4 +1,5 @@
-[Data Model](Data Model)
+[User Guide](User Guide) > [Data Model](Data Model)
+***
 
 ### Dashboard
 
