@@ -1,3 +1,5 @@
+[Data Model](Data Model)
+
 ### History
 
 The History object encapsulates runtime information for data model objects that can be evaluated in some way.  For example, an alert.
