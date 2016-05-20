@@ -1,3 +1,5 @@
+[Data Model](Data Model)
+
 ### Annotation
 
 The Annotation object encapsulates event information that can be associated with a time series.
