@@ -1,3 +1,6 @@
+[User Guide](User Guide) > [Data Model](Data Model)
+***
+
 ### Namespace
 
 The Namespace object encapsulates information about a namespace which can be used to segregate groups of metrics.
