@@ -14,7 +14,9 @@ To create an Alert, click the Alerts tab on the Argus homepage and then click th
 **Expression** is used to retrieve the metric data in order to evaluate the triggering conditions. 
 
 ##Creating a Trigger
-A Trigger defines a threshold value. The trigger types consist of less than, greater than, and equal to; the time period over which the triggering condition is met to send a notification. A trigger can be associated with more than one notification.      
+A Trigger defines a threshold value. The trigger types consist of less than, greater than, and equal to; the time period over which the triggering condition is met to send a notification. 
+
+###### **NOTE**: A trigger can be associated with more than one notification.      
  
 To create a **trigger**, click Triggers and then click the **add** button.      
 
