@@ -1,4 +1,6 @@
-### Argus Data Model Reference
+[User Guide](User Guide)
+
+# Argus Data Model Reference
 
 |Object|Description|
 |------|-----------|
