@@ -1,3 +1,5 @@
+[Data Model](Data Model)
+
 ### Notification
 
 The Notification object encapsulates information about the notification that should be sent when an alert is triggered.
