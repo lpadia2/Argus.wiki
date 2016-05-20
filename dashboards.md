@@ -1,3 +1,5 @@
+[User Guide](User Guide)
+
 #Working With Dashboards 
 
 ##Creating Dashboards     
