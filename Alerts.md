@@ -16,7 +16,7 @@ To create an Alert, click the Alerts tab on the Argus homepage and then click th
 ##Creating a Trigger
 A Trigger defines a threshold value. The trigger types consist of less than, greater than, and equal to; the time period over which the triggering condition is met to send a notification. 
 
-###### **NOTE**: A trigger can be associated with more than one notification.      
+>**NOTE**: A trigger can be associated with more than one notification.      
  
 To create a **trigger**, click Triggers and then click the **add** button.      
 
@@ -27,7 +27,7 @@ Trigger will be created by selecting the **Triggers** tab then clicking the **ad
 A trigger is created with default data. **Inertia Mills** is a time period in milliseconds for which the trigger condition is met to send a notification. 
 
 
-**Primary Threshold**
+**Primary Threshold**        
 **Secondary Threshold**
 
 ##Creating a Notification
