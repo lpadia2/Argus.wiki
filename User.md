@@ -1,3 +1,6 @@
+[User Guide](User Guide) > [Data Model](Data Model)
+***
+
 ### User
 
 The User object encapsulates information about a principal user.
