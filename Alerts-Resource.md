@@ -1,4 +1,6 @@
+[User Guide](User Guide)
 ***
+
 #Web API Alert Endpoints
 Provides methods to retrieve the audit trail history for an Argus object. Audit trails provide a history of changes and other events for an object.     
 
