@@ -39,13 +39,13 @@ Namespaces are generated at the request of a user using the /namespace web servi
 |`<identifier>:`|
 
 
-**Tags** - Tags are an optional field that is used to associate low cardinality information with metrics to facilitate fast aggregation.  The tag field consists of one or more tag key-value pairs separated by commas and enclosed by braces.  A good example of the use of tags is in the tracking of specific HTTP method types for a metric that measures web server request count.  In this case, the tag name may be ‘method’ and the set of values might be ‘POST’,’PUT’,’GET’ and ‘DELETE’.  The number of values for tag values should be small and bounded.  
+**Tags** - Tags are an optional field that is used to associate low cardinality information with metrics to facilitate fast aggregation.  The tag field consists of one or more tag key-value pairs separated by commas and enclosed by braces.  A good example of the use of tags is in the tracking of specific HTTP method types for a metric that measures web server request count.  In this case, the tag name may be `method` and the set of values might be `POST`, `PUT`, `GET`, and `DELETE`. The number of values for tag values should be small and bounded.  
 
 |Tag Fields   |Sample Metric Identifier   |
 |:-------:|:----------:|
 |`{<key_identifier>=<value_identifier>[,<key_identifier>=<value_identifier>]*}`| `argus:appserver0:opcount{type=request,method=POST}`|  
 
-> **TIP**: It’s recommended to use dotted names to indicate naming hierarchy. Ordering of name segments should be chosen such that the most distinct value appears first. For example, “sanfrancisco.california.unitedstates”.     
+> **TIP**: It’s recommended to use dotted names to indicate naming hierarchy. Ordering of name segments should be chosen such that the most distinct value appears first. For example, `sanfrancisco.california.unitedstates`.     
 
 >**TIP**: Be judicious in your use of tags. Keep the tag count for metrics low (maximum allowed is 7) and the range of values small. Don’t store unbounded data, such as timestamps and ids in tags. Doing so has a significant negative impact on query performance.     
 
@@ -80,7 +80,7 @@ Querying metrics is accomplished via the use of a metric query string. It includ
 |h - hours|
 |d - days|
 
-**End** - This optional field can be an absolute timestamp in milliseconds from the epoch or a relative offset. Offsets consist of a negative integer having a time unit abbreviation as a suffix. The value cannot represent a time in the future and it must occur after the start time if it is specified. For example, to specify a query end time of 12AM on January 1, 2015 an absolute timestamp of `1420070400000` could be used. The end time is inclusive.        
+**End** - This optional field can be an absolute timestamp in milliseconds from the epoch or a relative offset. Offsets consist of a negative integer having a time unit abbreviation as a suffix. The value cannot represent a time in the future and it must occur after the start time if it is specified. For example, to specify a query end time of 12 a.m. on January 1, 2015 an absolute timestamp of `1420070400000` could be used. The end time is inclusive.        
 
 |End Field|
 |:-----:|
