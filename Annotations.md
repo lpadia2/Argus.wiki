@@ -22,7 +22,7 @@ The anatomy of an annotation includes: scope, metric, source, tags, type, user.
 ##Publishing Annotations
 The process of writing annotation data to Argus is called publishing annotations, and is performed by issuing a POST request to the /collection/annotations web service endpoint with a JSON payload describing the annotation data to be written.     
 
-Annotation  data published to Argus is validated immediately, but not committed immediately.  The data is enqueued internally and persisted asynchronously using a distributed commit mechanism.  Generally the latency of the write endpoint method is in the range of 100 milliseconds.  The latency on the commit of annotation data to persistent storage is generally less than 1 minute.  In other words, the total time from when an annotation  is written to the endpoint to the time it is available in a query result is usually less than a minute.  The exact timing depends on write load and the specific configuration for your Argus deployment.     
+Annotation data published to Argus is validated immediately, but not committed immediately. The data is enqueued internally and persisted asynchronously using a distributed commit mechanism. The latency of the write endpoint method is in the range of 100 milliseconds. The latency on the commit of annotation data to persistent storage is less than 1 minute. The total time from when an annotation is written to the endpoint to the time it's available in a query result is usually less than a minute. The exact timing depends on write load and the specific configuration for your Argus deployment.     
 
 > **TIP**: Detailed information about metric publishing can be found in the description of the /collection/annotations endpoint section of the [Web Services section](Web Service API).
 
@@ -54,13 +54,13 @@ Querying annotations is accomplished via the use of an annotation expression con
 ######Example of an annotation expression with no user specified
 `-4h:scope:metric{tagk=tagv}:type`     
 
-When no user information is specified the annotation is visible to all users.      
+When no user information is specified, the annotation is visible to all users.      
 
 
 ######Example of an annotation expression with user specified information
 `-4h:scope:metric{tagk=tagv}:type:user1`     
 
-User scoped annotations are used to display information specific to a user. So only annotations belonging to “user1” are displayed.    
+Your scoped annotations are used to display information specific to a user. So only annotations belonging to “user1” are displayed.    
 
 
 
