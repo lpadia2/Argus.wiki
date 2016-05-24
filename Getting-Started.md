@@ -3,17 +3,20 @@ Argus is highly scalable time-series monitoring and alerting system. It allows s
 # Setting Up Argus
 
 Argus is built on top of OpenTSDB, RDMBS, Kafka, and an LDAP server. Argus authenticates each call for a user against the LDAP server and an optional Redis cache.
-* OpenTSDB - stores metric time-series data and annotations
-* RDMBS - stores dashboard and alert metadata
 * Kafka - messaging system
 * LDAP server -authenticates users
+* OpenTSDB - stores metric time-series data and annotations
+* RDMBS - stores dashboard and alert metadata
 * Redis - cache
 
 Instructions on installing these can be found at the following links:
 
-* [OpenTSDB](http://opentsdb.net/docs/build/html/installation.html#id1)
 * [Kafka](http://kafka.apache.org/documentation.html#quickstart)
-* [PostgresSQL](https://wiki.postgresql.org/wiki/Detailed_installation_guides) - You can use any RDBMS of your choice. We have tried using PostgresSQL and Apache Derby.
+* [OpenTSDB](http://opentsdb.net/docs/build/html/installation.html#id1)
+* [PostgresSQL](https://wiki.postgresql.org/wiki/Detailed_installation_guides)     
+
+> **NOTE**: You can use any RDBMS of your choice. We have tried using PostgresSQL and Apache Derby.
+
 * [Redis](http://redis.io/topics/quickstart)
 
 You also need a web servlet container to run the war file that gets built as part of the build process. We use Tomcat. Instructions on getting tomcat up and running can be found [here](https://tomcat.apache.org/tomcat-7.0-doc/appdev/installation.html).
