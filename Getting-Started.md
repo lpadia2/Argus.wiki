@@ -15,7 +15,7 @@ Instructions on installing these can be found at the following links:
 * [OpenTSDB](http://opentsdb.net/docs/build/html/installation.html#id1)
 * [PostgresSQL](https://wiki.postgresql.org/wiki/Detailed_installation_guides)     
 
-> **NOTE**: You can use any RDBMS of your choice. We have tried using PostgresSQL and Apache Derby.
+> **NOTE**: You can use any RDBMS of your choice. 
 
 * [Redis](http://redis.io/topics/quickstart)
 
