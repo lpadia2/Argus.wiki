@@ -29,8 +29,8 @@ Once you all these components up and running, it’s time to download, build, co
  * **ArgusCore** - The core directory which contains all the business services.
  * **ArgusClient** - We talk about ArgusClient in detail at a later point. 
  * **ArgusWebServices** - Contains RESTFul services that wrap the core services and expose them to users as web service endpoints. 
- * **ArgusWeb** - Argus stock UI embraces a complete service-oriented architecture. The UI contains no dynamic content, just static js, css, and html5 that eventually call into the web service endpoints.
- * **argus-build.properties** - Properties that are used for configuring the build of Argus and specifying the runtime configuration for integration tests. The only required properties are those that start with ‘build.*”. Optionally, you can set any other Argus runtime configuration to wire up Argus to systems required to run the integration tests. here is an example configuration file.      
+ * **ArgusWeb** - Argus stock UI embraces a complete service-oriented architecture. The UI contains static JS, CSS, and HTML5 that eventually call into the web service endpoints.
+ * **argus-build.properties** - Properties that are used for configuring the build of Argus and specifying the runtime configuration for integration tests. The only required properties start with ‘build.*”. Optionally, you can set any other Argus runtime configuration to wire up Argus to systems required to run the integration tests. here is an example configuration file.      
 ```java
 /* 
 The persistence unit definition. Here we’re using in memory derby. 
