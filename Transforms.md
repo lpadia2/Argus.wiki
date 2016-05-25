@@ -5,6 +5,8 @@ Metric query grammar includes a wide variety of utility transforms. These transf
 
 In the syntax examples in this reference, the <time_series> token represents the result of either a <time_series> or a <transform>. All metric queries and transforms are multiple input multiple output, however they may return one or more time series in the result set, depending on the behaviour of specific transforms.
 
+#Transforms
+
 |Transforms     | Description    |
 |---|---|
 |[ABOVE](#above)|Culls all input metrics whose set of data point values, when evaluated, are not above the numerical limit.|
@@ -16,37 +18,39 @@ In the syntax examples in this reference, the <time_series> token represents the
 |[COUNT](#count)|Calculates a metric having a set of timestamps.|
 |[CULL_ABOVE](#cull_above)  |Removes data points from metrics if the value is above a limit.|
 |[CULL_BELOW](#cull_below)  |Removes data points from metrics id the value is below a limit  |
-|[DERIVATIVE](#derivative)| |
+|[DERIVATIVE](#derivative)|Calculates the discrete time derivative. |
 |[DEVIATION](#deviation)|Calculates the standard deviation per timestamp for a collection of input series, or the standard deviation for all data points for a single input series.|
 |[DIFF](#diff)|Calculates an arithmetic difference.| 
 |[DIFF_V](#diff_v)|Calculates and arithmetic difference using a vector of subtrahends to be subtracted from each input time series.|
 |[DIVIDE](#divide)|Calculates a quotient.| 
 |[DIVIDE_V](#divide_v) |Calculates a quotient using a vector of divisors to be divided into each time series. |
-|[DOWNSAMPLE](#downsample) 
-|[EXCLUDE](#exclude) 
-|[FILL](#fill) 
-|[FILL_CALCULATE](#fill_calculate)
-|[GROUP](#group)
-|[HIGHEST](#highest)
-|[INCLUDE](#include)
-|[INTEGRAL](#integral)
-|[JOIN](#join)
-|[LIMIT](#limit) 
-|[LOG](#log)
-|[LOWEST](#lowest) 
-|[MAX](#max)|
-|[MIN](#min)  |
-|[MOVING](#moving)
-|[NORMALIZE](#normalize)
-|[NORMALIZE_V](#normalize_v)
-|[PERCENTILE](#percentile)
-|[PROPAGATE](#propagate)
-|[RANGE](#range)|
-|[SCALE](#scale)|
-|[SORT](#sort)|
-|[SUM](#sum)|
-|[SUM_V](#sum_v)|
-|[UNION](#union)|
+|[DOWNSAMPLE](#downsample) |Down samples one or more metrics.|
+|[EXCLUDE](#exclude) |Culls metrics based on the matching of regular expression against the metric identifier.| 
+|[FILL](#fill) | Creates additional data points to fill gaps.|
+|[FILL_CALCULATE](#fill_calculate)| Creates constant line based on the calculated value.|
+|[GROUP](#group)|Calculates the union of all data points of time series that match the regular exception. Also, having the time periods that calculate overlap as the intersection of the time series. |
+|[HIGHEST](#highest)| Evaluates all input metrics based on an evaluation of the metric data point values, returning top metrics having the highest evaluated value.|
+|[INCLUDE](#include)| Retains metrics based on the matching of a regular expression against the metrics identifier.|
+|[INTEGRAL](#integral)| Calculates the discrete time integral.|
+|[JOIN](#join)| Joins multiple lists of metrics into a single list. |
+|[LIMIT](#limit) | Returns a subset input metics in stable order from the head of the list not to exceed the specified limit. |
+|[LOG](#log) |Calculates the logarithm according to the specified base.|
+|[LOWEST](#lowest)|Evaluates all input metrics based on an evaluation of the metric data point values, returning top metics having the lowest evaluated value.|
+|[MAX](#max)|For each timestamp in the input range, calculate the maximum value across all input metrics. |
+|[MIN](#min)  |For each timestamp in the input range, calculate the minimum value across all input metrics.|
+|[MOVING](#moving)| Evaluates input metrics using a moving window. |
+|[NORMALIZE](#normalize)| Normalizes the data point values of time series.|
+|[NORMALIZE_V](#normalize_v)| Normalizes the data point value of time series using a vector of unit normals to be applied to each input time series.|
+|[PERCENTILE](#percentile)| Calculates the Nth percentile.|
+|[PROPAGATE](#propagate)|Forward fills gaps with the last known value at the start(earliest occurring time) of the gap. |
+|[RANGE](#range)| Calculates the difference between the maximum and minimum values at each timestamp.|
+|[SCALE](#scale)| Calculates a product.|
+|[SCALE_V](#scale_v)| Calculates a product using a vector of multipliers to be multiplied into each input time series.|
+|[SHIFT](#shift)|Shifts the timestamp for each data point by the specified constant. |
+|[SORT](#sort)|Sorts a list of metrics.|
+|[SUM](#sum)|Calculates an arithmetic sum.|
+|[SUM_V](#sum_v)|Calculates an arithmetic sum using a vector of addends to be summed with each input time series.|
+|[UNION](#union)| Perform the union of all data points for the given time series.|
 
 
 ##ABOVE
