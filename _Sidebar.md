@@ -7,7 +7,8 @@
 ###[User Guide](User Guide)
 [Getting Started](Getting Started)         
 - [Configuration](Configuration)    
-- [Deployment](Deployment)   
+- [Deployment](Deployment)
+   
 [Alerts](Alerts)         
 [Annotations](Annotations)      
 [Data Discovery](data discovery)       
