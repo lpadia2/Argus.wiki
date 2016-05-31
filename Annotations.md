@@ -6,7 +6,7 @@ Annotations are objects associated with a timestamp and, optionally, a time seri
 ##View Metrics Page
 Annotations can be viewed separately via the rest end-point [/annotations](annotation resource) or it can be associated with a time series. Annotations can be automatically added to a time series by an alert notification, when we specify the metrics to annotate field. Whenever a notification is sent an annotation is recorded on the corresponding time series.      
 
-##Annotation structure
+##Annotation Structure
 The anatomy of an annotation includes: scope, metric, source, tags, type, user.   
 
 |Annotation Anatomy|Description|
