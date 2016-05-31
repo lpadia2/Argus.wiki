@@ -3,10 +3,11 @@
 [Architecture](Architecture)     
 [Administration](Administration)    
 [Contributing](Contributing)       
-[Getting Started](Getting Started)         
-- [Configuration](Configuration)       
 
 ###[User Guide](User Guide)
+[Getting Started](Getting Started)         
+- [Configuration](Configuration)    
+- [Deployment](Deployment)   
 [Alerts](Alerts)         
 [Annotations](Annotations)      
 [Data Discovery](data discovery)       
