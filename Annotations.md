@@ -51,13 +51,13 @@ Annotation data published to Argus is validated immediately, but not committed i
 ##Querying Annotations
 Querying annotations is accomplished via the use of an annotation expression consisting of the time range of interest, scope, metric, and type associated with the annotation.    
 
-######Example of an annotation expression with no user specified
+######Example: Annotation expression with no user specified
 `-4h:scope:metric{tagk=tagv}:type`     
 
 When no user information is specified, the annotation is visible to all users.      
 
 
-######Example of an annotation expression with user specified information
+######Example: Annotation expression with user specified information
 `-4h:scope:metric{tagk=tagv}:type:user1`     
 
 Your scoped annotations are used to display information specific to a user. So only annotations belonging to “user1” are displayed.    
