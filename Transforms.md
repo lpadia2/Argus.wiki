@@ -668,3 +668,121 @@ Output:
   }
 }]
 ```
+
+##DIFF
+Calculates an arithmetic difference. If a subtrahend is provided, it's subtracted from each data point in the set of input metrics, otherwise the data point values of each time series timestamp for all but the first metric are subtracted from the data point value of the first metric.
+
+```java
+DIFF(<time_series>[,<time_series>]*,$subtrahend)      
+DIFF(<time_series>[,<time_series>]*)
+```
+
+#####`Example 1: DIFF(-1d:scope:metricA:avg:4h-avg,-1d:scope:metricB:avg:4h-avg)`
+
+```Java
+Input:
+[{
+  "scope": "scope",
+  "metric": "metricA",
+  "tags": {},
+  "namespace": null,
+  "datapoints": {
+    "1444377600000": "1",
+    "1444392000000": "2",
+    "1444406400000": "3",
+    "1444420800000": "4",
+    "1444435200000": "5",
+    "1444449600000": "6"
+  }
+},{
+  "scope": "scope",
+  "metric": "metricB",
+  "tags": {},
+  "namespace": null,
+  "datapoints": {
+    "1444377600000": "1",
+    "1444392000000": "1",
+    "1444406400000": "1",
+    "1444420800000": "1",
+    "1444435200000": "1",
+    "1444449600000": "1"
+  }
+}]
+
+Output:
+[{
+  "scope": "DIFF",
+  "metric": "metricA",
+  "tags": {},
+  "namespace": null,
+  "datapoints": {
+    "1444377600000": "0",
+    "1444392000000": "1",
+    "1444406400000": "2",
+    "1444420800000": "3",
+    "1444435200000": "4",
+    "1444449600000": "5"
+  }
+}]
+```
+
+#####`Example 2: DIFF(-1d:scope:metricA:avg:4h-avg,-1d:scope:metricB:avg:4h-avg,$1)`
+```Java
+Inout: 
+[{
+  "scope": "scope",
+  "metric": "metricA",
+  "tags": {},
+  "namespace": null,
+  "datapoints": {
+    "1444377600000": "1",
+    "1444392000000": "2",
+    "1444406400000": "3",
+    "1444420800000": "4",
+    "1444435200000": "5",
+    "1444449600000": "6"
+  }
+},{
+  "scope": "scope",
+  "metric": "metricB",
+  "tags": {},
+  "namespace": null,
+  "datapoints": {
+    "1444377600000": "1",
+    "1444392000000": "1",
+    "1444406400000": "1",
+    "1444420800000": "1",
+    "1444435200000": "1",
+    "1444449600000": "1"
+  }
+}]
+
+Output:
+[{
+  "scope": "scope",
+  "metric": "metricA",
+  "tags": {},
+  "namespace": null,
+  "datapoints": {
+    "1444377600000": "0",
+    "1444392000000": "1",
+    "1444406400000": "2",
+    "1444420800000": "3",
+    "1444435200000": "4",
+    "1444449600000": "5"
+  }
+},{
+  "scope": "scope",
+  "metric": "metricB",
+  "tags": {},
+  "namespace": null,
+  "datapoints": {
+    "1444377600000": "0",
+    "1444392000000": "0",
+    "1444406400000": "0",
+    "1444420800000": "0",
+    "1444435200000": "0",
+    "1444449600000": "0"
+  }
+}]
+```
