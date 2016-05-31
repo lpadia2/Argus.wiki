@@ -18,7 +18,7 @@ Installation instructions can be found at the following links:
 
 You also need a web servlet container to run the war file that gets built as part of the build process. We use Tomcat. Instructions on getting tomcat up and running can be found [here](https://tomcat.apache.org/tomcat-7.0-doc/appdev/installation.html).
 
-Once you all these components up and running, it’s time to download, build, configure, and deploy Argus in a local environment.
+Once you have all these components up and running, it’s time to download, build, configure, and deploy Argus in a local environment.
 
 ## Download Source and Build
 
