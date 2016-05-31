@@ -1,14 +1,14 @@
 ### Configuring Argus
 
-Argus is built using a lot of different services. Some services have more than one implementation. We have made the configuration dynamic, in the sense that switching over from one implementation of a service to another does not require rebuilding the source.
+Argus is built using many different services. Some services have more than one implementation. We have made the configuration dynamic, in the sense that switching over from one implementation of a service to another does not require rebuilding the source.
 
-1. On system startup, Argus loads configuration properties from files specified by the following 2 properties (passed as VM arguments). None of them are required. If both of them are skipped, then the default configuration will be used:    
+1. On system startup, Argus loads configuration properties from files specified by the following two properties (passed as VM arguments). None of them are required. If both of them are skipped, then the default configuration is used:    
     `argus.config.private.location`     
     `argus.config.public.location`     
 2. Properties from public location override the properties from private location.    
 3. Argus properties are broken down into two parts:
   * Root-level Properties - Properties that specify the concrete implementations that Argus services are configured with a file containing the respective service-level properties. They also specify certain properties that are common to all services. 
-  * Service-level Properties - Service specific properties that can be clubbed into a single file which can then be referenced in the root properties or one file for each service. We use the later approach for clarity purposes. 
+  * Service-level Properties - Service specific properties that can be clubbed into a single file. Those files can then be referenced in the root properties or one file for each service. We use the later approach for clarity purposes. 
 
 ##### Root-level properties 
 | Name | Description | Default Value |
