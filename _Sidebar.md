@@ -7,7 +7,7 @@
 
 ##[User Guide](User Guide)
 [Getting Started](Getting Started)         
-- [Configuration](Configuration)    
+- [Configuration](##Configuration)    
 - [Deployment](Deployment)
    
 [Alerts](Alerts)         
