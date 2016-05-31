@@ -1,5 +1,5 @@
-![Argus ](http://i.imgur.com/Lrxunkr.jpg)
-===
+![Argus ](http://i.imgur.com/GwvLhmo.png)
+#Argus
 [Home](Home)     
 [Architecture](Architecture)     
 [Administration](Administration)    
