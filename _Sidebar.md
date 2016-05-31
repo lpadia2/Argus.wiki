@@ -2,8 +2,7 @@
 [Home](Home)     
 [Architecture](Architecture)     
 [Administration](Administration)    
-[Contributing](Contributing)    
-[FAQ](FAQ)     
+[Contributing](Contributing)       
 [Getting Started](Getting Started)         
 - [Configuration](Configuration)       
 
