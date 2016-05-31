@@ -160,7 +160,7 @@ Converts the data point values to their corresponding absolute value.
 ABSOLUTE(<time_series>[,<time_series>]*)
 ```     
 
-#####`Example 1: ABSOLUTE(-1d:scope:metric:avg:4h-avg)`
+#####`Example: ABSOLUTE(-1d:scope:metric:avg:4h-avg)`
 ```javascript
 Input:    
 {
@@ -213,8 +213,7 @@ ALIAS(<time_series)[,<time-series>]*)
 ##AVERAGE
 Calculates the average of all values at each timestamp.
 
-> **Average Example**
-
+#####`Average Example`       
 ```javascript
 Input:    
 {
@@ -538,6 +537,134 @@ Output:
     "1444435200000": "5",
     "1444449600000": "6"
 
+  }
+}]
+```
+
+##DERIVATIVE
+Calculates the discrete time derivative. 
+
+```java
+DERIVATIVE(<time_series>[,<time_series.]*)
+```
+
+#####`Example: DERIVATIVE(-2d:-1d:scope:metricA:avg:4h-avg)`
+
+````java
+Input:
+{
+  "scope": "scope",
+  "metric": "metric",
+  "tags": {},
+  "namespace": null,
+  "datapoints": {
+    "1444420800000": "98.3340924629247",
+    "1444435200000": "105.48854166666666",
+    "1444449600000": "113.86979166666667",
+    "1444464000000": "129.76145833333334",
+    "1444478400000": "118.52708333333334",
+    "1444492800000": "126.11441532258064"
+  }
+}
+
+Output:
+{
+  "scope": "DERIVIATIVE",
+  "metric": "metric",
+  "tags": {},
+  "namespace": null,
+  "datapoints": {
+    "1444420800000": null,
+    "1444435200000": "7.154449203741962",
+    "1444449600000": "8.381250000000009",
+    "1444464000000": "15.891666666666666",
+    "1444478400000": "-11.234375",
+    "1444492800000": "8.481530112044823"
+  }
+}
+```
+
+##DEVIATION
+Calculates the standard deviation per timestamp for a collection of input series, or the standard deviation for all data points for a single input series. The required tolerance parameter is a decimal fraction between 0.0 and 1.0 that describes the allowed percentage of missing data to be considered before not performing the operation. The operational points parameter is the number of point to evaluate starting with the most recent. Ig specified, the points parameter will always evaluate the deviation as a row operation on each input time series, If the point parameter is omitted, then for an input of a single time series, all the data points in the series will be used for evaluation. 
+
+```java
+DEVIATION(<time_series>[,<time_series>]*,$tolerance,$points)     
+DEVIATION(<time_series>[,<time_series>]*,$tolerance)
+```
+
+#####`Example 1: DEVIATION(-1d:metric:avg:4h-avg,$0.1,$6)`
+```Java
+Input:
+[{
+  "scope": "scope",
+  "metric": "metric",
+  "tags": {},
+  "namespace": null,
+  "datapoints": {
+    "1444334400000": "182.36805555555554",
+    "1444348800000": "296.03333333333336",
+    "1444363200000": "282.7388888888889",
+    "1444377600000": "286.65277777777777",
+    "1444392000000": "242.75",
+    "1444406400000": "130.17277397219954"
+  }
+}]
+
+Output:
+[{
+  "scope": "DEVIATION",
+  "metric": "metric",
+  "tags": {},
+  "namespace": null,
+  "datapoints": {
+    "1444406400000": "67.04009541743302"
+  }
+}]
+```
+#####`Example2: DEVIATION(-1d:scope:metricA:avg:4h-avg,-1d:scope:metricB:avg:4h-avg,$0.1)`
+```Java
+Input:
+[{
+  "scope": "scope",
+  "metric": "metricA",
+  "tags": {},
+  "namespace": null,
+  "datapoints": {
+    "1444334400000": "182.36805555555554",
+    "1444348800000": "296.03333333333336",
+    "1444363200000": "282.7388888888889",
+    "1444377600000": "286.65277777777777",
+    "1444392000000": "242.75",
+    "1444406400000": "130.17277397219954"
+  }
+},{
+  "scope": "scope",
+  "metric": "metricB",
+  "tags": {},
+  "namespace": null,
+  "datapoints": {
+    "1444334400000": "43768.333333333336",
+    "1444348800000": "71048.0",
+    "1444363200000": "67857.33333333333",
+    "1444377600000": "68796.66666666667",
+    "1444392000000": "58260.0",
+    "1444406400000": "26601.0"
+  }
+}]
+
+Output:
+[{
+  "scope": "DEVIATION",
+  "metric": "metricA",
+  "tags": {},
+  "namespace": null,
+  "datapoints": {
+    "1444334400000": "30819.93161247807",
+    "1444348800000": "50029.19541228457",
+    "1444363200000": "47782.45396759747",
+    "1444377600000": "48443.89540001789",
+    "1444392000000": "41024.390900795224",
+    "1444406400000": "18717.701435141746"
   }
 }]
 ```
