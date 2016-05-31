@@ -19,6 +19,3 @@ Please refer to each project's style guidelines and guidelines for submitting pa
 
 ##Copyright and Licensing
 [Argus/LICENSE.text](https://github.com/SalesforceEng/Argus/blob/master/LICENSE.txt)
-
-##FAQ
-<Add link to FAQ>
