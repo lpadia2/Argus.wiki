@@ -5,7 +5,7 @@
 [Administration](Administration)    
 [Contributing](Contributing)       
 
-###[User Guide](User Guide)
+##[User Guide](User Guide)
 [Getting Started](Getting Started)         
 - [Configuration](Configuration)    
 - [Deployment](Deployment)
