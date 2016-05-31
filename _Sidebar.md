@@ -8,7 +8,7 @@
 ##[User Guide](User Guide)
 [Getting Started](Getting Started)         
 - [Configuration](getting started#configuring-argus)    
-- [Deployment](getting started#deploying-the-web-services)
+- [Deployment](getting started#deploy-the-web-services)
    
 [Alerts](Alerts)         
 [Annotations](Annotations)      
