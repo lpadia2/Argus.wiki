@@ -63,9 +63,9 @@ service.property.tsdb.endpoint.timeout=10000
 service.property.tsdb.endpoint.write=http://tsdbwriteendpoint:4477
 ```
 [3](). Return back to the parent Argus directory.     
-4. Once you have correctly set the properties, run maven install/package within Argus directory. `Note: Make sure that you have maven installed on your system before you run this command.` At the end of this command, you see something like this.     
+4. Once you have correctly set the properties, run maven install and package within the Argus directory. `Note: Make sure that you have maven installed on your system before you run this command.` At the end of this command, you see something like this.     
 [[images/mvn_install_success.png]]     	
-5. If everything went well, the build process should have created a target directory under each of the above mentioned projects (except for ArgusWeb). You need the following deployables:     
+5. If everything went well, the build process created a target directory under each of the above mentioned projects (except for ArgusWeb). You need the following deployables:     
 ```
 ArgusWebServices/target/argus-webservices-version-SNAPSHOT.war
 ArgusClient/target/argus-client-version-SNAPSHOT-jar-with-dependencies.jar
