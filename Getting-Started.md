@@ -1,6 +1,6 @@
 Argus is highly scalable time-series monitoring and alerting system. It allows storing of metric data as time-series and event data in the form of annotations. It has an extensible query language along with a huge set of transforms that can be applied to raw metric data. Currently, it allows for evaluated alerts that can be configured with triggers and notifications. 
 
-# Setting Up Argus
+# Setting up Argus
 
 Argus is built on top of OpenTSDB, RDMBS, Kafka, and an LDAP server. Argus authenticates each call for a user against the LDAP server and an optional Redis cache. 
 
@@ -26,11 +26,11 @@ Once you have all these components up and running, it’s time to download, buil
 [[images/git_clone.png]]     
 2. cd into the Argus directory and list all the files.     
 [[images/all_dirs.png]]     
- * **ArgusCore** - The core directory which contains all the business services.
+ * **ArgusCore** - The Arguscore is the directory that contains all business services.
  * **ArgusClient** - We talk about ArgusClient in detail at a later point. 
  * **ArgusWebServices** - Contains RESTFul services that wrap the core services and expose them to users as web service endpoints. 
  * **ArgusWeb** - Argus stock UI embraces a complete service-oriented architecture. The UI contains static JS, CSS, and HTML5 that eventually call into the web service endpoints.
- * **argus-build.properties** - Properties that are used for configuring the build of Argus and specifying the runtime configuration for integration tests. The only required properties start with ‘build.*”. Optionally, you can set any other Argus runtime configuration to wire up Argus to systems required to run the integration tests. here is an example configuration file.      
+ * **argus-build.properties** - Properties that are used for configuring the build of Argus and specifying the runtime configuration for integration tests. The only required properties start with `‘build.*”`. Optionally, you can set any other Argus runtime configuration to wire up Argus to systems required to run the integration tests. Here is an example configuration file.      
 ```java
 /* 
 The persistence unit definition. Here we’re using in memory derby. 
