@@ -786,3 +786,421 @@ Output:
   }
 }]
 ```
+
+##DIFF_V
+Calculates an arithmetic difference using a vector of subtrahends to be subtracted from each input time-series. 
+
+```java
+DIFF(<time_series>[,<time_series>]*,<subtrahend_time_series.)
+```
+
+#####`Example: DIFF_V(-1d:scope:metricA:avg,-1d:scope:metricB:avg-1d:scope:subtrahends:avg)`
+
+```Java
+Input:
+[{
+  "scope": "scope",
+  "metric": "metricA",
+  "tags": {},
+  "namespace": null,
+  "datapoints": {
+    "1444377600000": "1",
+    "1444392000000": "2",
+    "1444406400000": "3",
+    "1444420800000": "4",
+    "1444435200000": "5",
+    "1444449600000": "6"
+  }
+},{
+  "scope": "scope",
+  "metric": "metricB",
+  "tags": {},
+  "namespace": null,
+  "datapoints": {
+    "1444377600000": "2",
+    "1444392000000": "3",
+    "1444406400000": "4",
+    "1444420800000": "5",
+    "1444435200000": "6",
+    "1444449600000": "7"
+  }
+},{
+  "scope": "scope",
+  "metric": "subtrahends",
+  "tags": {},
+  "namespace": null,
+  "datapoints": {
+    "1444377600000": "1",
+    "1444392000000": "1",
+    "1444406400000": "1",
+    "1444420800000": "1",
+    "1444435200000": "1",
+    "1444449600000": "1"
+  }
+}]
+
+Output:
+[{
+  "scope": "DIFF",
+  "metric": "metricA",
+  "tags": {},
+  "namespace": null,
+  "datapoints": {
+    "1444377600000": "0",
+    "1444392000000": "1",
+    "1444406400000": "2",
+    "1444420800000": "3",
+    "1444435200000": "4",
+    "1444449600000": "5"
+  }
+},{
+  "scope": "DIFF",
+  "metric": "metricB",
+  "tags": {},
+  "namespace": null,
+  "datapoints": {
+    "1444377600000": "1",
+    "1444392000000": "2",
+    "1444406400000": "3",
+    "1444420800000": "4",
+    "1444435200000": "5",
+    "1444449600000": "6"
+  }
+}]
+
+##DIVIDE
+Calculates a quotient. If a divisor is provided, it's divided into each data point in the set of input metrics, otherwise the data point values of each timestamp for all but hte first metric are divided into the data point value of the first metric. 
+
+```java
+DIVIDE(<time_series>[,<time_series>]*,$divisor)      
+DIVIDE(<time_series>[,<time_series>]*)     
+```
+
+#####`Example 1: DIVIDE(-1d:scope:metricA:avg:4h-avg,-1d:scope:metricB:avg:4h-avg)`
+```Java
+Input:
+[{
+  "scope": "scope",
+  "metric": "metricA",
+  "tags": {},
+  "namespace": null,
+  "datapoints": {
+    "1444377600000": "1",
+    "1444392000000": "2",
+    "1444406400000": "3",
+    "1444420800000": "4",
+    "1444435200000": "5",
+    "1444449600000": "6"
+  }
+},{
+  "scope": "scope",
+  "metric": "metricB",
+  "tags": {},
+  "namespace": null,
+  "datapoints": {
+    "1444377600000": "1",
+    "1444392000000": "1",
+    "1444406400000": "1",
+    "1444420800000": "1",
+    "1444435200000": "1",
+    "1444449600000": "1"
+  }
+}]
+
+Output:
+[{
+  "scope": "DIVIDE",
+  "metric": "metricA",
+  "tags": {},
+  "namespace": null,
+  "datapoints": {
+    "1444377600000": "1",
+    "1444392000000": "2",
+    "1444406400000": "3",
+    "1444420800000": "4",
+    "1444435200000": "5",
+    "1444449600000": "6"
+  }
+}]
+```
+
+#####`Example 2: DIVIDE(-1d:scope:metricA:avg:4h-avg,-1d:scope:metricB:avg:4h-avg,$1)`
+
+```java
+Input: 
+[{
+  "scope": "scope",
+  "metric": "metricA",
+  "tags": {},
+  "namespace": null,
+  "datapoints": {
+    "1444377600000": "1",
+    "1444392000000": "2",
+    "1444406400000": "3",
+    "1444420800000": "4",
+    "1444435200000": "5",
+    "1444449600000": "6"
+  }
+},{
+  "scope": "scope",
+  "metric": "metricB",
+  "tags": {},
+  "namespace": null,
+  "datapoints": {
+    "1444377600000": "1",
+    "1444392000000": "1",
+    "1444406400000": "1",
+    "1444420800000": "1",
+    "1444435200000": "1",
+    "1444449600000": "1"
+  }
+}]
+
+Output: 
+[{
+  "scope": "DIVIDE",
+  "metric": "metricA",
+  "tags": {},
+  "namespace": null,
+  "datapoints": {
+    "1444377600000": "1",
+    "1444392000000": "2",
+    "1444406400000": "3",
+    "1444420800000": "4",
+    "1444435200000": "5",
+    "1444449600000": "6"
+  }
+},{
+  "scope": "scope",
+  "metric": "metricB",
+  "tags": {},
+  "namespace": null,
+  "datapoints": {
+    "1444377600000": "1",
+    "1444392000000": "1",
+    "1444406400000": "1",
+    "1444420800000": "1",
+    "1444435200000": "1",
+    "1444449600000": "1"
+  }
+}]
+```
+##DIVIDE_V
+Calculates a quotient using a vector of divisors to be divided into each input time series. 
+
+```java
+DIVIDE_V(<time_series>[,<time_series>]*,<divisor_time_series>)
+```
+
+#####`Example: DIVIDE_V(-1d:scope:metricA:avg,-1d:scope:metricB:avg,-1d:scope:divisors:avg)`
+```java
+Input:[{
+  "scope": "scope",
+  "metric": "metricA",
+  "tags": {},
+  "namespace": null,
+  "datapoints": {
+    "1444377600000": "1",
+    "1444392000000": "2",
+    "1444406400000": "3",
+    "1444420800000": "4",
+    "1444435200000": "5",
+    "1444449600000": "6"
+  }
+},{
+  "scope": "scope",
+  "metric": "metricB",
+  "tags": {},
+  "namespace": null,
+  "datapoints": {
+    "1444377600000": "2",
+    "1444392000000": "3",
+    "1444406400000": "4",
+    "1444420800000": "5",
+    "1444435200000": "6",
+    "1444449600000": "7"
+  }
+},{
+  "scope": "scope",
+  "metric": "divisors",
+  "tags": {},
+  "namespace": null,
+  "datapoints": {
+    "1444377600000": "1",
+    "1444392000000": "1",
+    "1444406400000": "1",
+    "1444420800000": "1",
+    "1444435200000": "1",
+    "1444449600000": "1"
+  }
+}]
+
+Output: 
+[{
+  "scope": "DIVIDE_V",
+  "metric": "metricA",
+  "tags": {},
+  "namespace": null,
+  "datapoints": {
+    "1444377600000": "1",
+    "1444392000000": "2",
+    "1444406400000": "3",
+    "1444420800000": "4",
+    "1444435200000": "5",
+    "1444449600000": "6"
+  }
+},{
+  "scope": "DIVIDE_V",
+  "metric": "metricB",
+  "tags": {},
+  "namespace": null,
+  "datapoints": {
+    "1444377600000": "2",
+    "1444392000000": "3",
+    "1444406400000": "4",
+    "1444420800000": "5",
+    "1444435200000": "6",
+    "1444449600000": "7"
+  }
+}]
+```
+
+##DOWNSAMPLE
+Down samples one or more metrics. The downsampler expression supplied is the standard metric downsampler consisting of the aggregation function and period. For example, '1s-avg'.
+
+```java
+DOWNSAMPLE(<time_series>[,<time_series>]*,$downsampler)
+```
+
+#####`Example: DOWNSAMPLE(-8h:argus.jvm:file.descriptor.open:sum:1h-max,$4h-avg)`
+
+```java
+Input: 
+[{
+  "scope": "scope",
+  "metric": "metric",
+  "tags": {},
+  "namespace": null,
+  "datapoints": {
+    "1444507200000": "566.0",
+    "1444510800000": "541.0",
+    "1444514400000": "574.0",
+    "1444518000000": "694.0",
+    "1444521600000": "535.0",
+    "1444525200000": "522.0",
+    "1444528800000": "552.0",
+    "1444532400000": "653.0"
+  }
+}]
+
+Output: 
+[{
+  "scope": "DOWNSAMPLE",
+  "metric": "metric",
+  "tags": {},
+  "namespace": null,
+  "datapoints": {
+    "1444507200000": "582.0",
+    "1444525200000": "583.0"
+  }
+}]
+```
+
+##EXCLUDE
+Culls metrics based on the matching of a regular expression against the metric identifier. 
+
+```java
+EXCLUDE(<time_series>[,<time_series>]*,$regex)
+```
+
+#####`Example: ECLUDE(-1d:scope:metricA:avg,-1d:scope:metricB:avg,$m*A)`
+```java
+Input:
+[{
+  "scope": "scope",
+  "metric": "metricA",
+  "tags": {},
+  "namespace": null,
+  "datapoints": {
+    "1444377600000": "1",
+    "1444392000000": "2",
+    "1444406400000": "3",
+    "1444420800000": "4",
+    "1444435200000": "5",
+    "1444449600000": "6"
+  }
+},{
+  "scope": "scope",
+  "metric": "metricB",
+  "tags": {},
+  "namespace": null,
+  "datapoints": {
+    "1444377600000": "7",
+    "1444392000000": "8",
+    "1444406400000": "9",
+    "1444420800000": "10",
+    "1444435200000": "11",
+    "1444449600000": "12"
+  }
+}]
+
+Output:
+[{
+  "scope": "EXCLUDE",
+  "metric": "metricB",
+  "tags": {},
+  "namespace": null,
+  "datapoints": {
+    "1444377600000": "7",
+    "1444392000000": "8",
+    "1444406400000": "9",
+    "1444420800000": "10",
+    "1444435200000": "11",
+    "1444449600000": "12"
+  }
+}]
+```
+##FILL
+Creates additional data points to fill gaps. The interval parameter specified the maximum gap allowed before inserting a new data point. The offset parameter specifies the offset applied to each datapoint applied after fill data points are generated. If after the offset is applied, a fill data point coincides with an existing data point, the fill data point is discarded. The value parameter specifies the numeric value for generated data points.
+
+```java
+FILL(<time_series>[,<time_series>]*,$interval, $offset, $value)
+```
+
+The second form of the FILL function is used to generate a constant line.  Rather than filling one or more time series, the start and end parameters define the time range to be filled.  This form results in a single time series result.     
+
+```Java
+FILL($start,$end,$interval, $offset, $value)`
+
+#####`Example 1: FILL(-2d:-1d:scope:metricA:avg:4h-avg,$4h,$0m,$0)`
+```java
+Input: 
+[{
+  "scope": "scope",
+  "metric": "metricA",
+  "tags": {},
+  "namespace": null,
+  "datapoints": {
+    "1444377600000": "1",
+    "1444449600000": "6"
+  }
+}]
+
+Output: 
+{
+  "scope": "FILL",
+  "metric": "metricA",
+  "tags": {},
+  "namespace": null,
+  "datapoints": {
+    "1444377600000": "1",
+    "1444392000000": "0",
+    "1444406400000": "0",
+    "1444420800000": "0",
+    "1444435200000": "0",
+    "1444449600000": "6"
+  }
+}
+```
+#####`Example 2: FILL($-1d,$-0d,$4h,$0m,$100)
+
