@@ -13,7 +13,7 @@ Argus, once configured to authenticate against an LDAP endpoint, provides a simp
   
 If authentication is successful, you are redirected to the Dashboard listing page. If authentication does not succeed, you are notified via a banner and remain on the login page.    
 
-**Logging Out**
+**Logging Out**        
 To log out, click the Logout link in the upper right-hand corner of the screen. Once logged out, you are redirected back to the login page.     
 
 ####Data Visibility
