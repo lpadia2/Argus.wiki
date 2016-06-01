@@ -35,16 +35,16 @@ Notifications define how you are notified when a trigger fires. Notifications ca
 2. Notifications are created with default data.     
 3. Clicking the **Triggers** button displays all triggers. The triggers are associated with the notification by selecting the triggers’ IDs.     
 
-**Metrics to Annotate** is a list of metric expressions separated by a comma. An annotation is created on these metrics when a notification is sent. These annotations can be retrieved via REST endpoint or viewed on a dashboard.     
+**Metrics to Annotate** are a list of metric expressions separated by a comma. An annotation is created on these metrics when a notification is sent. These annotations can be retrieved via REST endpoint or viewed on a dashboard.     
 
 
-**Cooldown Mills** defines the time period in milliseconds when the notification is not to be sent more than once.     
+**Cooldown Mills** defines the time period in milliseconds when the notification is not sent.     
 
 
 
 Argus supports the following notifiers: 
 
-- **Audit notifier**  writes the notification to Argus database. Subscriptions field are left blank for Audit notifier.
+- **Audit notifier**  writes the notification to Argus database. Subscription fields are left blank for Audit notifier.
 - **Email notifier** sends an email to subscribers whose email addresses are mentioned in Subscriptions field. The subscription field contains a list of email addresses separated by a comma.
 
 
