@@ -16,7 +16,7 @@ Installation instructions can be found at the following links:
 * [Redis](http://redis.io/topics/quickstart) cache
 
 
-You also need a web servlet container to run the war file that gets built as part of the build process. We use Tomcat. Instructions on getting tomcat up and running can be found [here](https://tomcat.apache.org/tomcat-7.0-doc/appdev/installation.html).
+You also need a web servlet container to run the war file that gets built as part of the build process. We use Tomcat. Instructions on getting Tomcat up and running can be found [here](https://tomcat.apache.org/tomcat-7.0-doc/appdev/installation.html).
 
 Once you have all these components up and running, it’s time to download, build, configure, and deploy Argus in a local environment.
 
@@ -26,11 +26,11 @@ Once you have all these components up and running, it’s time to download, buil
 [[images/git_clone.png]]     
 2. cd into the Argus directory and list all the files.     
 [[images/all_dirs.png]]     
- * **ArgusCore** - The Arguscore is the directory that contains all business services.
+ * **ArgusCore** - The ArgusCore is the directory that contains all business services.
  * **ArgusClient** - We talk about ArgusClient in detail at a later point. 
  * **ArgusWebServices** - Contains RESTFul services that wrap the core services and expose them to users as web service endpoints. 
  * **ArgusWeb** - Argus stock UI embraces a complete service-oriented architecture. The UI contains static JS, CSS, and HTML5 that eventually call into the web service endpoints.
- * **argus-build.properties** - Properties that are used for configuring the build of Argus and specifying the runtime configuration for integration tests. The only required properties start with `‘build.*”`. Optionally, you can set any other Argus runtime configuration to wire up Argus to systems required to run the integration tests. Here is an example configuration file.      
+ * **argus-build.properties** - Properties that are used for configuring the build of Argus and specifying the runtime configuration for integration tests. The required properties start with `‘build.*”`. Optionally, you can set any Argus runtime configuration to wire up Argus to systems required to run the integration tests. Here is an example configuration file.      
 ```java
 /* 
 The persistence unit definition. Here we’re using in memory derby. 
