@@ -1202,5 +1202,178 @@ Output:
   }
 }
 ```
-#####`Example 2: FILL($-1d,$-0d,$4h,$0m,$100)
+#####`Example 2: FILL($-1d,$-0d,$4h,$0m,$100)`
+```java
+Input:
+[]
 
+Output:
+{
+  "scope": "FILL",
+  "metric": "result",
+  "tags": {},
+  "namespace": null,
+  "datapoints": {
+    "1444377600000": "100",
+    "1444392000000": "100",
+    "1444406400000": "100",
+    "1444420800000": "100",
+    "1444435200000": "100",
+    "1444449600000": "100"
+  }
+}
+```
+
+##FILL_CALCULATE
+Creates a constant line based on the calculated value. The interval parameter specified the maximum gap allowed before inserting a new data point. The offset parameter specifies the offset applied to each data point applied after fill data points are generated. If after the offset is applied, a fill data point coincides with an existing data point, The fill data point is discarded. The calculation type parameter specifies the numeric value  for generated data points based on the function selected. Supported calculation types are min, max, dev, p1...1000 (percentile).
+
+```java
+FILL_CALCULATE(<time_series>[,<time_series>]*, $type, $interval, $offset)      
+FILL_CALCULATE(<time_series>[,<time_series>]*,$type)
+```
+#####`Example 1: FILL_CALCULATE(-2d:-1d:scope:metricA:avg:4h-avg,$4h,$0m,$p95)`     
+#####`Example 2: FILL_CALCULATE(-2d:-1d:scope:metricA:avg:4h-avg,$p95)`
+
+```java
+Input:
+[{
+  "scope": "scope",
+  "metric": "metricA",
+  "tags": {},
+  "namespace": null,
+  "datapoints": {
+    "1444377600000": "1",
+    "1444449600000": "2",
+    "1444381600000": "3",
+    "1444482600000": "4",
+    "1444384600000": "5",
+    "1444486600000": "6",
+    "1444388600000": "7",
+    "1444490600000": "8",
+    "1444392600000": "9",
+    "1444494600000": "10"
+  }
+}]
+
+Output:
+{
+  "scope": "FILL_CALCULATE",
+  "metric": "metricA",
+  "tags": {},
+  "namespace": null,
+  "datapoints": {
+    "1444377600000": "9",
+    "1444449600000": "9",
+    "1444381600000": "9",
+    "1444482600000": "9",
+    "1444384600000": "9",
+    "1444486600000": "9",
+    "1444388600000": "9",
+    "1444490600000": "9",
+    "1444392600000": "9",
+    "1444494600000": "9"
+
+  }
+}
+```
+
+##GROUP
+Calculates the union of all data points of time series which match the regular exception, having the time periods for which there is overlap calculated as the intersection of the time series. The resulting data points within the intersecting time period are selected as the first examined data point for the timestamp from the intersecting series.  The type parameter must be one of ‘inclusive’ or ‘exclusive’.  If the ‘inclusive’ value is specified, only the series that match the expression will be grouped.  If the ‘exclusive’ value is specified, only the series not matching the expression will be grouped.  If the type parameter is unspecified, the ‘inclusive’ value will be used.
+
+```java
+Input:
+[{
+  "scope": "scope",
+  "metric": "metricA",
+  "tags": {},
+  "namespace": null,
+  "datapoints": {
+    "1444377600000": "1",
+    "1444392000000": "2",
+    "1444406400000": "3",
+  }
+},{
+  "scope": "scope",
+  "metric": "metricB",
+  "tags": {},
+  "namespace": null,
+  "datapoints": {
+    "1444392000000": "1",
+    "1444406400000": "2",
+    "1444420800000": "3",
+  }
+}]
+
+Output:
+{
+  "scope": "GROUP",
+  "metric": "metricA",
+  "tags": {},
+  "namespace": null,
+  "datapoints": {
+    "1444377600000": "1",
+    "1444392000000": "2",
+    "1444406400000": "3",
+    "1444420800000": "3",
+  }
+}
+```
+
+##HIGHEST
+Evaluates all input metrics based on an evaluation of the metric data point values, returning top metrics having the highest evaluated value.      
+The limit parameter indicates the maximum number of time series to return.      
+The type parameter indicates the type of evaluation to perform. Must be one of 'avg', 'min', 'max', 'recent'. All evaluation types consider all data points for a metric with the exception of 'recent' which only evaluates the most recent data point in the series. If null the value defaults to 'average'.     
+
+```java
+HIGHEST(<time_series>[,<time_series>]*,$limit,$type)     
+HIGHEST(<time_series>[,<time_series>]*,$limit)
+```
+
+#####`Example: HIGHEST(-1d:scope:metric*:avg:1d-avg,$2,$recent)`
+
+```java
+Input:
+[{
+  "scope": "scope",
+  "metric": "metricA",
+  "tags": {},
+  "namespace": null,
+  "datapoints": {
+    "1444377600000": "3",
+  }
+},{
+  "scope": "scope",
+  "metric": "metricB",
+  "tags": {},
+  "namespace": null,
+  "datapoints": {
+    "1444377600000": "1",
+  }
+},{
+  "scope": "scope",
+  "metric": "metricC",
+  "tags": {},
+  "namespace": null,
+  "datapoints": {
+    "1444377600000": "7",
+  }
+}]
+Output:
+[{
+  "scope": "HIGHEST",
+  "metric": "metricC",
+  "tags": {},
+  "namespace": null,
+  "datapoints": {
+    "1444377600000": "7",
+  }
+},{
+  "scope": "scope",
+  "metric": "metricA",
+  "tags": {},
+  "namespace": null,
+  "datapoints": {
+    "1444377600000": "3",
+  }
+}]
+```
