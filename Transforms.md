@@ -1377,3 +1377,379 @@ Output:
   }
 }]
 ```
+
+##INCLUDE
+Retains metrics based on the matching of a regular expression against the metric identifier. 
+
+```java
+INCLUDE(<time_series>[,<time_series>]*,$regex)
+```
+
+#####`Example: INCLUDE(-1d:scope:metricA:avg,-1d:scope:metricB:avg,$m*A)`
+
+```java
+Input: 
+[{
+  "scope": "scope",
+  "metric": "metricA",
+  "tags": {},
+  "namespace": null,
+  "datapoints": {
+    "1444377600000": "1",
+    "1444392000000": "2",
+    "1444406400000": "3",
+    "1444420800000": "4",
+    "1444435200000": "5",
+    "1444449600000": "6"
+  }
+},{
+  "scope": "scope",
+  "metric": "metricB",
+  "tags": {},
+  "namespace": null,
+  "datapoints": {
+    "1444377600000": "7",
+    "1444392000000": "8",
+    "1444406400000": "9",
+    "1444420800000": "10",
+    "1444435200000": "11",
+    "1444449600000": "12"
+  }
+}]
+
+Output:
+[{
+  "scope": "INCLUDE",
+  "metric": "metricA",
+  "tags": {},
+  "namespace": null,
+  "datapoints": {
+    "1444377600000": "1",
+    "1444392000000": "2",
+    "1444406400000": "3",
+    "1444420800000": "4",
+    "1444435200000": "5",
+    "1444449600000": "6"
+  }
+}]
+```
+
+##INTEGRAL
+Calculates the discrete time integral. 
+```java 
+INTEGRAL(<time_series>[,<time_series>]*)
+```
+
+#####`Example: INTEGRAL(-1d:scope:metric:avg:4h-avg)`
+```java
+Input: 
+[{
+  "scope": "scope",
+  "metric": "metric",
+  "tags": {},
+  "namespace": null,
+  "datapoints": {
+    "1444464000000": "519.0458333333333",
+    "1444478400000": "474.10833333333335",
+    "1444492800000": "600.1791666666667",
+    "1444507200000": "524.3465829846583",
+    "1444521600000": "499.70833333333337",
+    "1444536000000": "511.7277777777778"
+  }
+}]
+
+Output:
+[{
+  "scope": "INTEGRAL",
+  "metric": "metric",
+  "tags": {},
+  "namespace": null,
+  "datapoints": {
+    "1444464000000": "519.0458333333333",
+    "1444478400000": "993.1541666666667",
+    "1444492800000": "1593.3333333333335",
+    "1444507200000": "2117.6799163179917",
+    "1444521600000": "2617.388249651325",
+    "1444536000000": "3129.128581143038"
+  }
+}]
+```
+
+##JOIN
+Joins multiple lists of metrics into a single list.
+```java
+JOIN(<time_series>[,<time_series>]*)
+```
+
+#####`Example: JOIN(-1d:scope:metricA:avg:4h-avg,-1d:scope:metricA:avg:4h-avg)`
+
+```java
+Input:
+[{
+  "scope": "scope",
+  "metric": "metricA",
+  "tags": {},
+  "namespace": null,
+  "datapoints": {
+    "1444377600000": "1",
+    "1444392000000": "2",
+    "1444406400000": "3",
+    "1444420800000": "4",
+    "1444435200000": "5",
+    "1444449600000": "6"
+  }
+}],
+[{
+  "scope": "scope",
+  "metric": "metricA",
+  "tags": {},
+  "namespace": null,
+  "datapoints": {
+    "1444377600000": "1",
+    "1444392000000": "2",
+    "1444406400000": "3",
+    "1444420800000": "4",
+    "1444435200000": "5",
+    "1444449600000": "6"
+  }
+}]
+
+Output:
+[{
+  "scope": "JOIN",
+  "metric": "metricA",
+  "tags": {},
+  "namespace": null,
+  "datapoints": {
+    "1444377600000": "1",
+    "1444392000000": "2",
+    "1444406400000": "3",
+    "1444420800000": "4",
+    "1444435200000": "5",
+    "1444449600000": "6"
+  }
+},{
+  "scope": "scope",
+  "metric": "metricA",
+  "tags": {},
+  "namespace": null,
+  "datapoints": {
+    "1444377600000": "1",
+    "1444392000000": "2",
+    "1444406400000": "3",
+    "1444420800000": "4",
+    "1444435200000": "5",
+    "1444449600000": "6"
+  }
+}]
+```
+
+##LIMIT
+Returns a subset input metrics in stale order from the heas of the list not to exceed the specified limit. 
+```java
+LIMIT(<time_series>[,<time_series>]*,$limit)
+```
+
+#####`Example: LIMIT(-2d:-1d:scope:metricA:avg:4h-avg,-1d:scope:metricB:avg:4h-avg,$1)`
+```Java
+Input: 
+[{
+  "scope": "scope",
+  "metric": "metricA",
+  "tags": {},
+  "namespace": null,
+  "datapoints": {
+    "1444377600000": "1",
+    "1444392000000": "2",
+    "1444406400000": "3",
+    "1444420800000": "4",
+    "1444435200000": "5",
+    "1444449600000": "6"
+  }
+},{
+  "scope": "scope",
+  "metric": "metricB",
+  "tags": {},
+  "namespace": null,
+  "datapoints": {
+    "1444377600000": "7",
+    "1444392000000": "8",
+    "1444406400000": "9",
+    "1444420800000": "10",
+    "1444435200000": "11",
+    "1444449600000": "12"
+  }
+}]
+
+Output:
+{
+  "scope": "LIMIT",
+  "metric": "metricA",
+  "tags": {},
+  "namespace": null,
+  "datapoints": {
+    "1444377600000": "1",
+    "1444392000000": "2",
+    "1444406400000": "3",
+    "1444420800000": "4",
+    "1444435200000": "5",
+    "1444449600000": "6"
+  }
+}
+```
+
+##LOG
+Calculates the logarithm according to the specified base.
+```java
+LOG(<time_series>[,<time_series>]*,$base)
+```
+
+#####`Example: LOG(-1d:scope:metric:max:6h-avg,$10)`
+```java
+Input:
+[{
+  "scope": "scope",
+  "metric": "metric",
+  "tags": {},
+  "namespace": null,
+  "datapoints": {
+    "1444608000000": "61.0",
+    "1444629600000": "61.0",
+    "1444651200000": "61.0",
+    "1444672800000": "61.0"
+  }
+}]
+
+Output:
+[{
+  "scope": "scope",
+  "metric": "metric",
+  "tags": {},
+  "namespace": null,
+  "datapoints": {
+    "1444608000000": "1.785329835010767",
+    "1444629600000": "1.785329835010767",
+    "1444651200000": "1.785329835010767",
+    "1444672800000": "1.785329835010767"
+  }
+}]
+```
+
+##LOWEST
+Evaluates all input metrics based on an evaluation of the metric data point values, returning top metrics having the lowest evaluated value.     
+
+The limit parameter indicated the maximum number of time series to return. 
+
+The type parameter indicates the type of evaluation to perform. Must be one of the following: avg, min, max, or recent. All evaluation types consider all data points for a metric with the exception of 'recent', which only evaluates the most recent data point in the series. If null the value defaults to 'average'. 
+
+```java
+LOWEST(<time_series>[,<time_series>]*,$limit,$type)     
+LOWEST(<time_series>[,<time_series>]*,$limit)
+```
+
+#####`Example: LOWEST(-1d:scope:metric*:avg:1d-avg,$2,$recent)`
+```java
+Input:
+[{
+  "scope": "scope",
+  "metric": "metricA",
+  "tags": {},
+  "namespace": null,
+  "datapoints": {
+    "1444377600000": "3",
+  }
+},{
+  "scope": "scope",
+  "metric": "metricB",
+  "tags": {},
+  "namespace": null,
+  "datapoints": {
+    "1444377600000": "1",
+  }
+},{
+  "scope": "scope",
+  "metric": "metricC",
+  "tags": {},
+  "namespace": null,
+  "datapoints": {
+    "1444377600000": "7",
+  }
+}]
+
+Output:
+[{
+  "scope": "scope",
+  "metric": "metricB",
+  "tags": {},
+  "namespace": null,
+  "datapoints": {
+    "1444377600000": "1",
+  }
+},{
+  "scope": "scope",
+  "metric": "metricA",
+  "tags": {},
+  "namespace": null,
+  "datapoints": {
+    "1444377600000": "3",
+  }
+}]
+```
+##MAX
+For each timestamp in the input range calculate the maximum value across all input metrics.
+```java
+MAX(<time_series>[,<time_series>]*)
+```
+
+#####~Example: MAX(-1d:scope:metricA:avg:4h-avg,-1d:scope:metricB:avg:4h-avg)`
+```java
+Input:
+[{
+  "scope": "scope",
+  "metric": "metricA",
+  "tags": {},
+  "namespace": null,
+  "datapoints": {
+    "1444377600000": "1",
+    "1444392000000": "2",
+    "1444406400000": "3",
+    "1444420800000": "4",
+    "1444435200000": "5",
+    "1444449600000": "6"
+  }
+},{
+  "scope": "scope",
+  "metric": "metricB",
+  "tags": {},
+  "namespace": null,
+  "datapoints": {
+    "1444377600000": "6",
+    "1444392000000": "5",
+    "1444406400000": "4",
+    "1444420800000": "3",
+    "1444435200000": "2",
+    "1444449600000": "1"
+  }
+}]
+
+Output:
+{
+  "scope": "MAX",
+  "metric": "result",
+  "tags": {},
+  "namespace": null,
+  "datapoints": {
+    "1444377600000": "6",
+    "1444392000000": "5",
+    "1444406400000": "4",
+    "1444420800000": "4",
+    "1444435200000": "5",
+    "1444449600000": "6"
+  }
+}
+```
+
+##MIN
+For each timestamp in the input range calculate the minimum value across all input metrics. 
+
+
