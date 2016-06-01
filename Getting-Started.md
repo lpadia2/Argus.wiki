@@ -66,7 +66,7 @@ service.property.tsdb.endpoint.write=http://tsdbwriteendpoint:4477
 4. Once you have set the properties, run maven install and package within the Argus directory.       
 > `Note: Make sure that you have maven installed on your system before you run this command.`    
    
-#####Example    
+#####`Example:`         
 At the end of the command, you see something like this.     
 [[images/mvn_install_success.png]]     	
 5. The build process created a target directory under each of the listed file projects except for ArgusWeb. You need the following deployable:     
@@ -78,7 +78,6 @@ ArgusClient/target/argus-client-version-SNAPSHOT-jar-with-dependencies.jar
 
 
 ## Configuring Argus
-
 Argus is built using many different services. Some services have more than one implementation. We have made the configuration dynamic, in the sense that switching over from one implementation of a service to another does not require rebuilding the source.
 
 1. On system startup, Argus loads configuration properties from files specified by the following two properties (passed as VM arguments). None of them are required. If both of them are skipped, then the default configuration is used:    
