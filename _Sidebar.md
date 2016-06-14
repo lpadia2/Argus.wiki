@@ -11,8 +11,7 @@
 - [Deployment](getting started#deploy-argus-web-services)
    
 [Alerts](Alerts)         
-[Annotations](Annotations)      
-[Data Discovery](data discovery)       
+[Annotations](Annotations)            
 [Dashboards](dashboards)  
 [Metrics](Metrics)     
 [Namespaces](namespaces)     
