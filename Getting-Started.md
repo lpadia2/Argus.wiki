@@ -20,7 +20,7 @@ A web servlet container is required to run the web application archive (.war) fi
 After all these components are up and running, it’s time to download, build, configure, and deploy Argus in a local environment.
 
 ## Download Source and Build
-> `Note: Completing the build process requires running maven. Make sure that you have maven installed.`     
+> **Note**: Completing the build process requires running maven. Make sure that you have maven installed.     
 
 1. Download Argus from Github.      
 [[images/git_clone.png]]     
