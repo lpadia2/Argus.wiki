@@ -20,4 +20,4 @@ To log out, click the Logout link in the upper right corner of the screen. When 
 Objects that are associated with a user, including dashboards and alerts, are visible only to the user who created the object. You can make dashboards visible publicly to all users, But only the owner has permission to modify objects, regardless of the visibility settings.      
 
 ####Privileged Users  
-Extra functionality, such as system management, is available to privileged users. For more information, see the [/management](Management Resource) service reference.     
+Extra functionality, such as system management, is available to privileged users. For more information, see the [management](Management Resource) service reference.     
