@@ -1,8 +1,6 @@
 ![Argus ](http://i.imgur.com/Lrxunkr.jpg)
 ======
-[Home](Home)     
-[Architecture](Architecture)     
-[Administration](Administration)    
+[Home](Home)       
 [Contributing](Contributing)       
 
 ##[User Guide](User Guide)
