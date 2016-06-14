@@ -1,36 +1,38 @@
-Argus is highly scalable time-series monitoring and alerting system. It allows storing of metric data as time-series and event data in the form of annotations. It has an extensible query language along with a huge set of transforms that can be applied to raw metric data. Currently, it allows for evaluated alerts that can be configured with triggers and notifications. 
+Argus is a highly scalable, time-series monitoring and alerting system. It stores metric data as time-series and event data in the form of annotations. You can apply its extensible query language and huge set of transforms to raw metric data. Currently, you can evaluated alerts that are configured with triggers and notifications. 
 
-# Setting up Argus
+# Set Up Argus
 
-Argus is built on top of OpenTSDB, RDMBS, Kafka, and an LDAP server. Argus authenticates each call for a user against the LDAP server and an optional Redis cache. 
+Argus is built on top of OpenTSDB, RDMBS, Kafka, and an LDAP server. Argus authenticates each call for a user against the LDAP server and an optional Redis cache. Instructions on installing these components are provided at the following links.    
 
-Installation instructions can be found at the following links:
+* [OpenTSDB](http://opentsdb.net/docs/build/html/installation.html#id1)—Stores metric time-series data and annotations
+* Relational database management system (RDBMS)—Stores dashboard and alert metadata     
 
-* [Kafka](http://kafka.apache.org/documentation.html#quickstart) messaging system      
-* LDAP server authenticates users
-* [OpenTSDB](http://opentsdb.net/docs/build/html/installation.html#id1) stores metric time-series data and annotations
-* [PostgresSQL](https://wiki.postgresql.org/wiki/Detailed_installation_guides) stores dashboards and alerts     
+> **NOTE**: You can use any RDBMS of your choice. We’ve tried using [PostgresSQL](https://wiki.postgresql.org/wiki/Detailed_installation_guides) and Apache Derby.      
 
-> **NOTE**: You can use any RDBMS of your choice. 
-
-* [Redis](http://redis.io/topics/quickstart) cache
+* [Kafka](http://kafka.apache.org/documentation.html#quickstart)—Messaging system     
+* LDAP server—Authenticates users     
+* [Redis](http://redis.io/topics/quickstart)—Cache     
 
 
-You also need a web servlet container to run the war file that gets built as part of the build process. We use Tomcat. Instructions on getting Tomcat up and running can be found [here](https://tomcat.apache.org/tomcat-7.0-doc/appdev/installation.html).
 
-Once you have all these components up and running, it’s time to download, build, configure, and deploy Argus in a local environment.
+A web servlet container is required to run the web application archive (.war) file that is built as part of the build process. We use Tomcat. Instructions on getting Tomcat up and running are [here](https://tomcat.apache.org/tomcat-7.0-doc/appdev/installation.html).
+
+After all these components are up and running, it’s time to download, build, configure, and deploy Argus in a local environment.
 
 ## Download Source and Build
+> `Note: Completing the build process requires running maven. Make sure that you have maven installed.`     
 
 1. Download Argus from Github.      
 [[images/git_clone.png]]     
-2. cd into the Argus directory and list all the files.     
+2. Go to the Argus directory and list all the files.     
 [[images/all_dirs.png]]     
- * **ArgusCore** - The ArgusCore is the directory that contains all business services.
- * **ArgusClient** - We talk about ArgusClient in detail at a later point. 
- * **ArgusWebServices** - Contains RESTFul services that wrap the core services and expose them to users as web service endpoints. 
- * **ArgusWeb** - Argus stock UI embraces a complete service-oriented architecture. The UI contains static JS, CSS, and HTML5 that eventually call into the web service endpoints.
- * **argus-build.properties** - Properties that are used for configuring the build of Argus and specifying the runtime configuration for integration tests. The required properties start with `‘build.*”`. Optionally, you can set any Argus runtime configuration to wire up Argus to systems required to run the integration tests. Here is an example configuration file.      
+ * **ArgusClient**—We talk about ArgusClient in detail at a later point.
+ * **ArgusCore**—Core directory that contains all the business services.     
+ * **ArgusWeb**— Argus stock UI embraces a complete service-oriented architecture. The UI contains static JS, CSS, and HTML5 that eventually call into the web service endpoints.           
+* **ArgusWebServices** - Contains RESTFul services that wrap the core services and expose them to users as web service endpoints. 
+ * **argus-build.properties**—Properties that are used for configuring the build of Argus and specifying the runtime configuration for integration tests. The required properties start with build.*. Optionally, you can set any other Argus runtime configuration to wire up Argus to systems required to run the integration tests.      
+
+#####`Example configuration file:`      
 ```java
 /* 
 The persistence unit definition. Here we’re using in memory derby. 
@@ -62,58 +64,57 @@ service.property.tsdb.endpoint.read=http://tsdbreadendpoint:4466
 service.property.tsdb.endpoint.timeout=10000
 service.property.tsdb.endpoint.write=http://tsdbwriteendpoint:4477
 ```
-[3](). Return back to the parent Argus directory.     
-4. Once you have set the properties, run maven install and package within the Argus directory.       
-> `Note: Make sure that you have maven installed on your system before you run this command.`    
+[3](). Go back to the parent Argus directory.     
+4. After you have correctly set the properties, run maven install and package from the Argus directory. At the end of this command, you see something like the following example.               
    
 #####`Example:`         
 At the end of the command, you see something like this.     
 [[images/mvn_install_success.png]]     	
-5. The build process created a target directory under each of the listed file projects except for ArgusWeb. You need the following deployable:     
-```
-ArgusWebServices/target/argus-webservices-version-SNAPSHOT.war
-ArgusClient/target/argus-client-version-SNAPSHOT-jar-with-dependencies.jar
-```     
-[6](). Before you can deploy the web application archive (.war) file that got generated, let’s see how we can configure Argus to use the different services (OpenTSDB, Kafka, Redis etc.) mentioned at the beginning of the [quick start guide](Getting Started).
+If everything went well, the build process created a target directory under each previously mentioned project (except for ArgusWeb). The following components are required.
 
+    * `ArgusWebServices/target/argus-webservices-version-SNAPSHOT.war`
+    * `ArgusClient/target/argus-client-version-SNAPSHOT-jar-with-dependencies.jar`
 
-## Configuring Argus
-Argus is built using many different services. Some services have more than one implementation. We have made the configuration dynamic, in the sense that switching over from one implementation of a service to another does not require rebuilding the source.
+[5](). Before you deploy the .war file, (configure Argus) to use the different services previously mentioned.      
+    
+## Configure Argus
+Argus uses several different services, and some services have more than one implementation. Configuring Argus is dynamic—switching from one implementation of a service to another does not require rebuilding the source.    
 
-1. On system startup, Argus loads configuration properties from files specified by the following two properties (passed as VM arguments). None of them are required. If both of them are skipped, then the default configuration is used:    
-    `argus.config.private.location`     
-    `argus.config.public.location`     
+1. On system startup, Argus loads configuration properties from files specified by the following two properties, passed as virtual machine arguments. Neither property is required, but if both of properties are skipped, the default configuration is used:    
+    * `argus.config.private.location`     
+    * `argus.config.public.location`     
 2. Properties from public location override the properties from private location.    
-3. Argus properties are broken down into two parts:
-  * Root-level Properties - Properties that specify the concrete implementations that Argus services are configured with a file containing the respective service-level properties. They also specify certain properties that are common to all services. 
-  * Service-level Properties - Service specific properties that can be clubbed into a single file. Those files can then be referenced in the root properties or one file for each service. We use the later approach for clarity purposes. 
+3. Argus properties are broken into two parts.
+   * Root level—Properties specifying the concrete implementations that Argus services are configured with and certain properties that are common to all services.
+   * Service level—Properties that can be grouped in a single file for a particular service. The service file can then be referenced in the root properties. Alternatively, you can create one file for each service. We use the latter approach for clarity.
+ 
 
 ##### Root-level properties 
 | Name | Description | Default Value |
 | --- | ------------------------------ | --- |
-| *system.property.build* | System build number. | XXXX-XX |
-| *system.property.version* | System version. | X.X |
-| *system.property.log.level* | Logging level for emitting logs in the system. Options available are: TRACE, DEBUG, INFO, WARN, ERROR | INFO |
-| *system.property.admin.email* | This is admin email. All admin related emails will be sent to this address. | someone@mycompany.com |
-| *system.property.mail.enabled* | This determines whether mails should be sent out from the system or not. May want to turn this off for test/development purposes. | false |
-| *system.property.goc.enabled* | Some description | false |
-| *system.property.client.threads* |  | 2 |
-| *system.property.client.connect.timeout* |  | 10000 |
-| *service.binding.cache* | The concrete implementation to bind to the cache service. Option available are: NoOperationCacheService, RedisCacheService | `com.salesforce.dva.argus.service.cache.NoOperationCacheService` |
+| *system.property.build* | System build number | XXXX-XX |
+| *system.property.version* | System version | X.X |
+| *system.property.log.level* | Logging level for emitting logs in the system | INFO |
+| *system.property.admin.email* | Admin email—all admin related emails are sent to this address | someone@mycompany.com |
+| *system.property.mail.enabled* | Determines whether mail is sent out from the system  | false |
+| *system.property.goc.enabled* |  | false |
+| *system.property.client.threads* | Number of client threads | 2 |
+| *system.property.client.connect.timeout* | Number of second to elapse before client connection times out | 10000 |
+| *service.binding.cache* | Concrete implementation to bind to the cache service | `com.salesforce.dva.argus.service.cache.NoOperationCacheService` |
 | *service.config.cache* |  | cache.properties |
-| *service.binding.mq* | The concrete implementation to bind to the internal messaging service. | `com.salesforce.dva.argus.service.mq.kafka.KafkaMessageService` |
+| *service.binding.mq* | Concrete implementation to bind to the internal messaging service | `com.salesforce.dva.argus.service.mq.kafka.KafkaMessageService` |
 | *service.config.mq* |  | mq.properties |
-| *service.binding.alert* | The concrete implementation to bind to the alert service. | `com.salesforce.dva.argus.service.alert.DefaultAlertService` |
+| *service.binding.alert* | Concrete implementation to bind to the alert service | `com.salesforce.dva.argus.service.alert.DefaultAlertService` |
 | *service.config.alert* |  | argus.properties |
-| *service.binding.scheduling* | The concrete implementation to bind to the scheduling service. | `com.salesforce.dva.argus.service.schedule.DefaultSchedulingService` |
+| *service.binding.scheduling* | Concrete implementation to bind to the scheduling service | `com.salesforce.dva.argus.service.schedule.DefaultSchedulingService` |
 | *service.config.scheduling* | | argus.properties
-| *service.binding.mail* | The concrete implementation to bind to the mail service. | `com.salesforce.dva.argus.service.mail.DefaultMailService`
+| *service.binding.mail* | Concrete implementation to bind to the mail service | `com.salesforce.dva.argus.service.mail.DefaultMailService`
 | *service.config.mail* | | argus.properties
-| *service.binding.auth* | The concrete implementation to bind to the authentication service. Options available are: LDAPAuthService, NoAuthService | `com.salesforce.dva.argus.service.auth.LDAPAuthService`
+| *service.binding.auth* | Concrete implementation to bind to the authentication service | `com.salesforce.dva.argus.service.auth.LDAPAuthService`
 | *service.config.auth* | | argus.properties
-| *service.binding.schema* | The concrete implementation to bind to the schema service. Options available are: HbaseSchemaService, AsyncHbaseSchemaService | `com.salesforce.dva.argus.service.schema.HbaseSchemaService`
+| *service.binding.schema* | Concrete implementation to bind to the schema service | `com.salesforce.dva.argus.service.schema.HbaseSchemaService`
 | *service.config.schema | | argus.properties |
-| *service.binding.tsdb* | The concrete implementation to bind to the TSDB service. Options available are: DefaultTSDBService, CachedTSDBService | `com.salesforce.dva.argus.service.tsdb.DefaultTSDBService`
+| *service.binding.tsdb* | Concrete implementation to bind to the TSDB service | `com.salesforce.dva.argus.service.tsdb.DefaultTSDBService`
 | *service.config.tsdb* | | argus.properties
 
 ##### Service-level Properties 
@@ -123,10 +124,11 @@ Argus is built using many different services. Some services have more than one i
 
 
 
-## Deploy the Web Services
-Now, you can deploy the argus-webservices-<version>-SNAPSHOT.war that's generated into your Tomcat web apps directory (or any other server’s respective apps directory).    
+## Deploy Argus Web Services
+You can now deploy the argus-webservices--SNAPSHOT.war file. The file is generated in your Tomcat web apps directory (or any other server’s respective apps directory).    
 
-1. Start Tomcat (or your favorite web server) and navigate to the following url:     
-`http://localhost:port_web_server_listens_on/name_of_your_war/help`     
-2. You see the following page.     
+1. Start Tomcat (or your preferred web server).
+2. Navigate to the following url.
+`http://localhost:port_web_server_listens_on/name_of_your_war/help`
+You see the following page.     
 [[images/argusws_help.png]]
