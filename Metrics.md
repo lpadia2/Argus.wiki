@@ -12,7 +12,7 @@ When identifying metric components by name, you are restricted to a subset of ch
 |:---:|
 |`a to z, A to Z, 0 to 9, -, _, .,/`|    
 
-##metric Structure
+##Metric Structure
 A metric includes a namespace, scope, name, and tags. The following example shows the naming convention used within the query and transform expression language.      
 
 |Metric Fields                     |
