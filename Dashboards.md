@@ -8,7 +8,7 @@ To create a dashboard, click the **Add** button on the Dashboard List page. To v
 ##Modify a Dashboard
 To modify an existing dashboard, search for the ID number, dashboard name, description, or last name of the owner in the search box.       
 
-1. Click the Dashboard name that you want to modify.      
+1. Click the dashboard name that you want to modify.      
 2. Click the **Edit** tab.      
 3. Modify the dashboard and click **Save**.    
 
