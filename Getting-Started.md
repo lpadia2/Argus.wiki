@@ -67,8 +67,7 @@ service.property.tsdb.endpoint.write=http://tsdbwriteendpoint:4477
 [3](). Go back to the parent Argus directory.     
 4. After you have correctly set the properties, run maven install and package from the Argus directory. At the end of this command, you see something like the following example.               
    
-#####`Example:`         
-At the end of the command, you see something like this.     
+#####Example:           
 [[images/mvn_install_success.png]]     	
 If everything went well, the build process created a target directory under each previously mentioned project (except for ArgusWeb). The following components are required.
 
@@ -117,18 +116,11 @@ Argus uses several different services, and some services have more than one impl
 | *service.binding.tsdb* | Concrete implementation to bind to the TSDB service | `com.salesforce.dva.argus.service.tsdb.DefaultTSDBService`
 | *service.config.tsdb* | | argus.properties
 
-##### Service-level Properties 
-
-
-
-
-
-
 ## Deploy Argus Web Services
 You can now deploy the argus-webservices--SNAPSHOT.war file. The file is generated in your Tomcat web apps directory (or any other server’s respective apps directory).    
 
 1. Start Tomcat (or your preferred web server).
 2. Navigate to the following url.
-`http://localhost:port_web_server_listens_on/name_of_your_war/help`
+`http://localhost:port_web_server_listens_on/name_of_your_war/help`     
 You see the following page.     
 [[images/argusws_help.png]]
