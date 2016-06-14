@@ -29,7 +29,7 @@ After all these components are up and running, it’s time to download, build, c
  * **ArgusClient**—We talk about ArgusClient in detail at a later point.
  * **ArgusCore**—Core directory that contains all the business services.     
  * **ArgusWeb**— Argus stock UI embraces a complete service-oriented architecture. The UI contains static JS, CSS, and HTML5 that eventually call into the web service endpoints.           
-* **ArgusWebServices** - Contains RESTFul services that wrap the core services and expose them to users as web service endpoints. 
+ * **ArgusWebServices** - Contains RESTFul services that wrap the core services and expose them to users as web service endpoints. 
  * **argus-build.properties**—Properties that are used for configuring the build of Argus and specifying the runtime configuration for integration tests. The required properties start with build.*. Optionally, you can set any other Argus runtime configuration to wire up Argus to systems required to run the integration tests.      
 
 #####Example configuration file:      
@@ -69,7 +69,7 @@ service.property.tsdb.endpoint.write=http://tsdbwriteendpoint:4477
    
 #####Example:           
 [[images/mvn_install_success.png]]     	
-If everything went well, the build process created a target directory under each previously mentioned project (except for ArgusWeb). The following components are required.
+If everything went well, the build process created a target directory under each previously mentioned project (except for ArgusWeb). The following components are required.     
     * ArgusWebServices/target/argus-webservices-version-SNAPSHOT.war
     * ArgusClient/target/argus-client-version-SNAPSHOT-jar-with-dependencies.jar
 
@@ -119,7 +119,7 @@ Argus uses several different services, and some services have more than one impl
 You can now deploy the argus-webservices--SNAPSHOT.war file. The file is generated in your Tomcat web apps directory (or any other server’s respective apps directory).    
 
 1. Start Tomcat (or your preferred web server).
-2. Navigate to the following url.
+2. Navigate to the following url.     
 `http://localhost:port_web_server_listens_on/name_of_your_war/help`     
 You see the following page.     
 [[images/argusws_help.png]]
