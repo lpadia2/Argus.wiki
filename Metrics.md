@@ -114,7 +114,7 @@ Downsampler—Often, time-series data is downsampled to a coarser resolution for
 |:--------------:|
 |`:<interval>-<aggregator>`|
 
-######Example using Aggregation and Downsampling
+######Example: Using Aggregation and Downsampling
 `-14d:-7d:argus:appserver0:opcount{type=request}:avg:1h-sum`
 
 ##Pattern Matching
