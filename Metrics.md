@@ -118,7 +118,7 @@ Downsampler—Often, time-series data is downsampled to a coarser resolution for
 `-14d:-7d:argus:appserver0:opcount{type=request}:avg:1h-sum`
 
 ##Pattern Matching
-Regular expression matching can be used on any metric identifier field within a query expression (namespace, scope, name, tag key, and tag value).  Argus supports basic wildcarding.  The use of wildcards may return a set of results containing more than one time series.  The aggregation function specified in the metric identifier is applied to each time series that is matched by the expression.  The order of the time series is not guaranteed, however sorting can be applied using a metric transform to ensure a consistent ordering.
+You can use regular expression matching on any metric identifier field within a query expression (namespace, scope, name, tag key, and tag value). Argus supports basic wildcarding, which can return a set of results containing more than one time series. The aggregation function specified in the metric identifier is applied to each time series that is matched by the expression. The order of the time series is not guaranteed, however you can apply sorting using a metric transform to ensure a consistent ordering.
 
 |Wildcard|Description|
 |--------|-----------|
@@ -136,29 +136,30 @@ Regular expression matching can be used on any metric identifier field within a 
 `-14d:-7d:arkus:appserver3:opcount{type=request}:avg:1h-sum`
 
 ##Transforms
-Various of functions are available as part of the query syntax and can be specified to perform transformation on time series. Transforms can be nested as needed to synthesize more complicated transforms. For example, the use of the DIVIDE and SCALE transforms can be used to synthesize the calculation of a percent as shown in the figure below.       
+Various functions that you can specify to perform transformation on a time series are available as part of the query syntax. You can next transforms as needed to synthesize more complicated transforms. For example, you can use the DIVIDE and SCALE transforms to synthesize the calculation of a percent.       
 
-Transforms generally take one of two types of parameters as input.  The most common parameter type is a metric query.  The second type of parameter is a constant which can be a string literal or a number.  Constants are indicated by prepending a ‘$’ to the constant value.     
+Transforms generally take one of two types of parameters as input. The most common parameter type is a metric query. The other parameter is a constant that can be a string literal or a number. Constants are indicated by prepending a ‘$’ to the constant value.     
 
-Each transform describes in detail its input parameters and types, but generally, metric transforms are multiple input, multiple output functions.        
+Each transform describes its input parameters and types, but generally, metric transforms are multiple input and multiple output functions.        
 
-> **TIP**: A full description of the available transforms, their syntax, and semantics can be found in the [Transform Reference section](Transforms).      
+> **TIP**: For a description of the available transforms, their syntax, and semantics, see the [Transform Reference section](Transforms).      
 
 
-> **TIP**: Some transforms have requirements on the alignment of the timestamps for time series.  Clever use of downsampling can snap timestamps to a common time interval.
+> **TIP**: Some transforms have requirements on the alignment of the timestamps for a time series. Clever use of downsampling can snap timestamps to a common time interval.
 
 
 ##Publishing Metrics
-The process of writing metric data to Argus is calling publishing metrics and performed by issuing a POST request to the [/collection/metrics](##/collection/metrics) web service endpoint with a JSON payload describing the metric data to be written.     
- 
-If the metric specifies a namespace, Argus verifies that the authenticated user that's publishing the metric has the authority to perform the operation.     
+The process of writing metric data to Argus is calling publishing metrics. A POST request is issued to the [/collection/metrics](##/collection/metrics) web service endpoint with a JSON payload describing the metric data to be written.
 
-Metric data published to Argus is validated immediately, but not committed immediately. The data is enqueued internally and persisted asynchronously using a distributed commit mechanism. Generally the latency of the write endpoint method is in the range of 100 milliseconds. The latency on the commit of metric data to persistent storage is less than 1 minute. In other words, the total time from when a metric is written to the endpoint to the time it is available in a query result is less than a minute. The exact timing depends on write load and the specific configuration for your Argus deployment.     
+If the metric specifies a namespace, Argus verifies that the authenticated user that's publishing the metric has the authority to perform the operation.      
 
-> **TIP**: Detailed information about metric publishing can be found in the description of the /collection/metrics endpoint section of the [Web Services section](Web Service API).    
+Metric data published to Argus is validated immediately but not committed immediately. The data is enqueued internally and persisted asynchronously using a distributed commit mechanism. Generally, the latency of the write endpoint method is in the range of 100 milliseconds. The latency on the commit of metric data to persistent storage is less than 1 minute. The total time from when a metric is written to the endpoint to the time it is available in a query result is less than 1 minute. The timing depends on the write load and how  your Argus deployment is configured.     
+     
+
+> **TIP**: Detailed information about metric publishing is in the description of the /collection/metrics endpoint section of the [Web Services section](Web Service API).    
 
 
-######Sample Metric Payload
+######Example: Metric Payload
 
 ````Java
 [
