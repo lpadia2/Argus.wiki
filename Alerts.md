@@ -22,6 +22,7 @@ An alert includes the CRON entry, enabled, expression, Id, missing data notifica
 |Name| Alert name|
 |Owner|Owner of the alert|
 
+
 **Trigger**       
 A trigger includes the ID, inertia millis, name,  primary threshold, secondary threshold, and type.
 
