@@ -2,7 +2,7 @@
 
 #Working With Dashboards 
 
-##Dahboard Structure
+##Dashboard Structure
 A dashboard includes the end date, ID, name, owner, metric, scope, shared, start date, and tags.     
 
 |Component|Description|     
