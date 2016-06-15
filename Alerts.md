@@ -1,9 +1,51 @@
 [User Guide](User Guide)
 
 #Working with Alerts
-Argus evaluates alerts on metric data and notifies users when trigger thresholds are exceeded. Alerts are scheduled and executed per the CRON entry specified when the alert was created. An alert is associated with at least one trigger and one notification. You can associate a trigger with more than one notification, and a notification with more than one trigger.    
+Argus evaluates alerts on metric data and notifies users when trigger thresholds are exceeded. Alerts are scheduled and executed per the CRON entry specified when the alert was created.          
 
 You can access the Alert interface via the link at the top of the Argus interface.      
+
+##Alert Structure
+An alert is associated with at least one trigger and one notification. You can associate a trigger with more than one notification, and a notification with more than one trigger.     
+
+
+**Alert**      
+An alert includes the CRON entry, enabled, expression, Id, missing data notification, name, and owner.
+
+|Component|Description|
+|---------|-----------| 
+|CRON entry|Time and frequency of the alert|
+|Enabled|Enabled for evaluation|
+|Expression|Metric expression to evaluate trigger conditions|
+|ID|ID of the alert|
+|Missing data notification|Notify owner if metric expression doesn't contain data|
+|Name| Alert name|
+|Owner|Owner of the alert|
+
+**Trigger**       
+A trigger includes the ID, inertia millis, name,  primary threshold, secondary threshold, and type.
+
+|Component|Description|
+|---------|-----------| 
+|ID|ID of the trigger|
+|Inertia millis| Number of milliseconds for which the conditions must be met before the trigger is fired|
+|Name| Trigger name|
+|Primary threshold|Operand for the comparison|
+|Secondary threshold|Operand for the BETWEEN and NOT_BETWEEN operators|
+|Type|Trigger comparison operator|
+
+**Notification**    
+A notification includes the cooldown millis, ID, metrics to annotate, name, subscription, and cooldown millis.
+
+|Component|Description|
+|---------|-----------| 
+|Cooldown millis|Number of milliseconds the notification is on cooldown after a notification is sent|
+|ID|ID of the notification|
+|Metrics to annotate|Metric identifiers|
+|Name|Notification name|
+|Subscriptions|Subscribers of the alert|
+|Type|Notification type|
+
 
 ##Create an Alert
 1. On the Argus home page, click the **Alerts** tab.
