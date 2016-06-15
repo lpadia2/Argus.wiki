@@ -8,7 +8,7 @@ A dashboard includes the end date, ID, name, owner, metric, scope, shared, start
 |Component|Description|     
 |---------|-----------|
 |End date|Notification end date|
-|ID|notification ID|
+|ID|Notification ID|
 |Metric|Metric name|
 |Name|Dashboard name|
 |Owner|Dashboard owner|
