@@ -24,7 +24,7 @@ The process of writing annotation data to Argus is called publishing annotations
 
 Annotation data published to Argus is validated immediately but not committed immediately. The data is enqueued internally and persisted asynchronously using a distributed commit mechanism. The write endpoint method’s latency is in the range of 100 milliseconds. The latency on the commit of annotation data to persistent storage is less than 1 minute. The total time from when an annotation is written to the endpoint to the time it's available in a query result is less than 1 minute. The timing depends on the write load and how your Argus deployment is configured.     
 
-> **TIP**: Detailed information about metric publishing is in the description of the /collection/annotations endpoint section of the [Web Services section](Web Service API).
+> **NOTE**: Detailed information about metric publishing is in the description of the /collection/annotations endpoint section of the [Web Services section](Web Service API).
 
 ######Example: Annotation Payload
 
