@@ -2,6 +2,21 @@
 
 #Working With Dashboards 
 
+##Dahboard Structure
+A dashboard includes the end date, ID, name, owner, metric, scope, shared, start date, and tags.     
+
+|Component|Description|     
+|---------|-----------|
+|End date|Notification end date|
+|ID|notification ID|
+|Metric|Metric name|
+|Name|Dashboard name|
+|Owner|Dashboard owner|
+|Scope|Scope of the notification object|
+|Shared|Visible by other users|
+|Start date|Notification start date|
+|Tags|Additional information in form of tag-key value pair|
+
 ##Create a Dashboard     
 To create a dashboard, click the **Add** button on the Dashboard List page. To view your new dashboard, enter your last name in the search box.     
 
